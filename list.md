@@ -2,7 +2,7 @@
 
 [Project plan and architecture](plan.md) · All times are IST (UTC+05:30).
 
-Checked items represent completed work. Dates on future tasks are proposed milestones. Record actual events below as they happen. No implementation has started.
+Checked items represent completed work. Dates on future tasks are proposed milestones. Record actual events below as they happen. The laptop prototype has been tested on five clips. Broader validation is pending.
 
 ## Planning
 
@@ -41,10 +41,10 @@ Checked items represent completed work. Dates on future tasks are proposed miles
 
 ### 3. Automated evening edit
 
-- [ ] D01 Generate a chronological edit from multiple files using measured rep durations.
-- [ ] D02 Build daily highlights and continuous timelapse templates with dynamic pacing.
+- [x] D01 Generate a chronological edit from multiple files using measured rep durations.
+- [x] D02 Build daily highlights and continuous timelapse templates with dynamic pacing.
 - [ ] D03 Map counts through cuts and speed changes. Verify the 12 + 8 + 5 example ends at 25.
-- [ ] D04 Render a vertical draft, verify the end card and export a shareable MP4.
+- [x] D04 Render a vertical draft, verify the end card and export a shareable MP4.
 - [ ] D05 Reopen a completed day, add a late recording and regenerate without double counting.
 
 ### 4. Android and laptop processing
@@ -71,3 +71,15 @@ Append one row per meaningful event using the actual local date and time, task I
 | 2026-12-29 | 15:28:58 | P01 | Confirmed both files belong to the container house project. Chose a separate Rep365 folder. |
 | 2026-12-29 | 15:30:11 | P02, P03 | Saved the architecture, counting safeguards, two-device workflow and Reel editing rules in plan.md. |
 | 2026-12-29 | 15:30:41 | P04 | Created the task checklist and timestamped activity log in list.md. |
+| 2026-12-29 | 16:16:48 | B01 | Cloned the Rep365 repository into the dedicated workspace. |
+| 2026-12-29 | 16:19:58 | B02, C02 | Implemented video import, daily JSON records and pose analysis. |
+| 2026-12-29 | 16:21:41 | C04, D01, D02 | Added replay, manual totals, chronological editing and two templates. Individual marker edits remain open. |
+| 2026-12-29 | 16:23:03 | D04 | Verified a portrait export frame, three passing synthetic tests and the local service. |
+| 2026-12-29 | 16:23:16 | C01 | Real workout accuracy remains unmeasured. Test front and side recordings with known counts next. |
+| 2026-12-29 | 17:50:12 | C02, D03 | Added repeated-motion detection, recount and estimated timing for corrected totals. Both local test clips returned 20 cycles. Verified ten counter samples in the 40-rep review Reel. Four tests passed. |
+| 2026-12-29 | 21:21:34 | C02, C05 | Added head tracking to recover missing cycles within a visually detected set. Full reanalysis matched owner tallies of 20, 20 and 24. Six tests passed. These are calibration clips, not independent validation. |
+| 2026-12-29 | 23:45:03 | C05 | Compared aryanvij02/PushUpCounter at c1ecf4e with Rep365 on three calibrated clips. Its original pose module (MediaPipe 0.10.21) and counting function on full-rate videos returned 0, 1.5 and 13.5 (0, 1 and 13 complete). Rep365 matched 20, 20 and 24. Kept the existing detector. No external code or media added. |
+| 2026-12-29 | 23:49:53 | C05 | Day 105 accelerated WebM benchmark (50 visible cycles). Standard Rep365 import counted 6, external counter 5. A separate 5x slower copy yielded 50 with Rep365. Original-frame motion analysis independently found 50. No detector change or workout import. |
+| 2026-12-29 | 23:56:47 | C05 | Unseen 48-second recording. Rep365, head motion and full-rate motion each suggested 23. External counter returned 7.5 on both original and upright preview. Awaiting independent tally. |
+| 2026-12-30 | 00:00:21 | C02, C05, D03 | Owner confirmed the previous 23. Added adaptive 12/30/60 fps analysis and slower marker replay. Verified 20, 20, 24, 23 (saved preview) and 50. The accelerated WebM produced identical markers on import and recount and exported successfully. Eight automated tests passed. |
+| 2026-12-30 | 00:02:23 | F03 | Reviewed staged files for private media and local data. All eight tests passed before the v0.4 push. |
