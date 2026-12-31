@@ -8,240 +8,199 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23142820'/%3E%3Cpath d='M8 16l8-6 8 6M8 23l8-6 8 6' fill='none' stroke='%23c2fa61' stroke-width='3.6'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:Archivo;src:url(/fonts/Archivo.ttf);font-weight:100 900;font-stretch:62% 125%;font-display:swap}
-:root{color-scheme:light;--bg:#f4f5ef;--ink:#17231e;--soft:#57635b;--line:#d4d8ce;--sage:#e6ede0;--deep:#142820;--deep2:#294338;--mist:#d7e7dc;--lime:#c2fa61;--warn:#855117;--warnbg:#fbeedb;--gut:max(16px,env(safe-area-inset-left),env(safe-area-inset-right));--dock:0px}
+:root{color-scheme:light;--bg:#f4f5ef;--ink:#17231e;--soft:#57635b;--line:#d4d8ce;--sage:#e3e9dc;--deep:#142820;--deep2:#294338;--mist:#d7e7dc;--lime:#c2fa61;--green:#2f7143;--focus:#428157;--amber:#b86a12;--gut:max(12px,env(safe-area-inset-left),env(safe-area-inset-right))}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{height:100%;-webkit-text-size-adjust:100%}
-body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,Arial,sans-serif;overflow-x:clip}
-h1,h2,h3,p{margin:0}
-h2{font-size:22px;line-height:1.15;font-weight:750;letter-spacing:-.02em}
-h3{font-size:16px;font-weight:700}
-p,.soft{color:var(--soft)}
-button,input,select{font:inherit;color:inherit}
-button,.btn{min-height:46px;padding:10px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center;touch-action:manipulation}
-button:hover,.btn:hover{border-color:#428157}
-button:disabled{opacity:.5;cursor:default}
-.go{background:var(--lime);border-color:var(--lime);color:var(--ink)}
-.go:hover{background:#b2ee4c}
-.quiet{background:none;border-color:transparent;text-decoration:underline;text-underline-offset:3px}
-:focus-visible{outline:3px solid #428157;outline-offset:2px}
-svg{flex:none}
-input:not([type=radio],[type=checkbox],[type=file]){min-height:46px;width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
-video{display:block;background:#0f1c16}
+html,body{height:100%;margin:0;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.35 Archivo,Arial,sans-serif}
+h1,h2,p,ol,ul,fieldset{margin:0;padding:0;border:0;list-style:none}
+h2{font-size:21px;line-height:1.15;letter-spacing:-.02em}
+button,input,.btn{font:inherit;color:inherit}
+button,.btn{border:0;background:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:700;text-decoration:none;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.i{width:22px;height:22px;fill:currentColor;flex:none;display:block}
+.go{background:var(--lime);border-radius:13px;min-height:50px;padding:6px 18px}
+.go:not(:disabled):hover{background:#b2ee4c}
+.sq{min-width:44px;height:44px;border-radius:12px;flex:none}.sq:not(:disabled):hover{background:var(--sage)}
+.plain{min-height:46px;text-decoration:underline;text-underline-offset:3px}
+.num{font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+small,.small{font-size:14px;color:var(--soft)}
+.amb{color:var(--amber)}.okd{color:var(--green)}
+video,img{display:block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.line{display:flex;align-items:center;justify-content:space-between;gap:6px}
+input:not([type=radio],[type=checkbox],[type=file]){min-height:46px;width:100%;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.bar{height:7px;border-radius:7px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--focus);transition:width .3s}
 
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top)) var(--gut) 10px;max-width:1360px;margin:auto}
-.logo{font-size:27px;font-weight:850;font-style:italic;letter-spacing:-.06em}
-.logo i{background:#bafa50;padding:0 7px 0 3px;border-radius:6px;margin-inline-start:1px}
-.top button{min-height:44px}
-
-main{padding:0 var(--gut) calc(24px + var(--dock));max-width:1360px;margin:auto}
-.score{position:relative;overflow:hidden;background:var(--deep);color:#fff;border-radius:22px;padding:20px;display:grid;gap:16px}
-.score>svg{position:absolute;inset-inline-end:-26px;top:-6px;height:118%;opacity:.13}
-.score>*:not(svg){position:relative}
-.score strong{display:block;font-size:clamp(76px,24vw,104px);line-height:.82;font-weight:800;font-stretch:112%;letter-spacing:-.055em;color:var(--lime);font-variant-numeric:tabular-nums;padding-top:6px}
-.score p{color:var(--mist);margin-top:12px}
-.score.empty strong{font-size:clamp(38px,11vw,54px);line-height:1;color:#fff;letter-spacing:-.04em;max-width:11ch}
-.score button{background:var(--deep2);border-color:#46665a;color:#fff}
-.score.empty button{background:var(--lime);border-color:var(--lime);color:var(--ink);min-height:56px;font-size:18px}
-.over .score{outline:3px dashed var(--lime);outline-offset:-10px}
-.head{display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;margin:26px 0 12px;min-height:46px}
-.head div{display:flex;gap:12px;flex-wrap:wrap}
-
-#list{display:grid;gap:12px;list-style:none;margin:0;padding:0}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;display:grid;gap:12px;position:relative}
-.card.held{z-index:5;box-shadow:0 14px 34px #17231e33;border-color:#428157}
-#list.moving .card:not(.held){transition:transform .16s}
-.row{display:grid;grid-template-columns:72px minmax(0,1fr) 44px;gap:12px;align-items:center}
-.thumb{width:72px;height:72px;min-height:0;padding:0;border:0;border-radius:12px;overflow:hidden;position:relative;background:var(--sage)}
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.thumb svg{position:absolute;inset:0;margin:auto;filter:drop-shadow(0 1px 3px #000a)}
-.row small{display:block;font-size:14px;color:var(--soft);line-height:1.35}
-.other{color:var(--warn);font-weight:650}
-.grip{width:44px;height:56px;min-height:0;padding:0;border-color:transparent;background:none;color:#7b887f;cursor:grab;touch-action:none}
-.grip:hover{background:var(--sage)}
-.held .grip{cursor:grabbing}
-.tally{display:flex;gap:10px;flex-wrap:wrap}
-.step{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;flex:none}
-.step button{border:0;border-radius:0;width:48px;padding:0;font-size:22px;font-weight:600}
-.step button:hover{background:var(--sage)}
-.step input{width:58px;border:0;border-radius:0;padding:0;text-align:center;font-size:21px;font-weight:800;font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield}
-.step input::-webkit-inner-spin-button{appearance:none;margin:0}
-.step :focus-visible{outline-offset:-3px}
-.tally .ok{flex:1 1 112px}
-.ok.done{background:var(--sage);border-color:var(--sage);color:#235f31}
-.open{border:0;background:none;padding:0 4px;min-height:44px;justify-content:start;font-size:15px;text-decoration:underline;text-underline-offset:3px;justify-self:start}
-.open.check::before{content:"";width:9px;height:9px;border-radius:9px;background:#d98a24}
-.more{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:12px}
-.more video{width:100%;max-height:52dvh;border-radius:12px}
-.strip{position:relative;height:44px;border-radius:10px;background:var(--sage);cursor:pointer;overflow:hidden;touch-action:manipulation}
-.strip i{position:absolute;top:11px;bottom:11px;width:3px;margin-inline-start:-1.5px;border-radius:3px;background:#6f8a78}
-.strip i.on{background:var(--ink);top:5px;bottom:5px;width:5px;margin-inline-start:-2.5px}
+/* the page is one screen: only the list of sets scrolls */
+main{height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;overflow:hidden}
+header{display:flex;align-items:center;gap:4px;min-height:56px;padding:calc(6px + env(safe-area-inset-top)) var(--gut) 6px}
+.logo{font-size:23px;font-weight:850;font-style:italic;letter-spacing:-.06em;margin-inline:4px auto}
+.logo i{background:#bafa50;padding:0 6px 0 2px;border-radius:5px}
+header button{padding:0 11px}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--deep);color:#fff;margin:0 var(--gut) 8px;padding:6px 6px 6px 16px;border-radius:16px}
+.score .num{font-size:42px;line-height:1;color:var(--lime)}
+.score p{color:var(--mist);font-size:15px;line-height:1.2}
+.score button{background:var(--deep2);border-radius:11px;min-height:46px;padding:0 14px}
+.empty .score{grid-row:2/4;grid-template-columns:minmax(0,1fr);align-content:center;gap:16px;padding:24px;margin-bottom:12px;border-radius:22px;background:var(--deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 150' fill='none' stroke='%23294338' stroke-width='12'%3E%3Cpath d='M5 50L60 10l55 40M5 90l55-40 55 40M5 130l55-40 55 40'/%3E%3C/svg%3E") calc(100% + 40px) 0/auto 62% no-repeat}
+.empty .score .num{font-size:clamp(38px,11vw,64px);color:#fff;max-width:12ch;letter-spacing:-.04em}
+.empty .score p{font-size:17px;line-height:1.4;max-width:40ch}
+.empty .score button{background:var(--lime);color:var(--ink);min-height:56px;font-size:18px;max-width:420px}
+.over .score{outline:3px dashed var(--lime);outline-offset:-6px}
+#box{overflow-y:auto;padding:0 var(--gut) 10px;overscroll-behavior:contain}
+#list,#uploads{display:grid;gap:7px}#uploads:not(:empty){margin-bottom:7px}
+.set{background:#fff;border:1px solid var(--line);border-radius:15px;position:relative}
+.set.held{z-index:3;box-shadow:0 12px 28px #17231e33;border-color:var(--focus)}
+#list.moving .set:not(.held){transition:transform .15s}
+.row{display:grid;grid-template-columns:46px minmax(0,1fr) auto 44px 32px;align-items:center;gap:6px;padding:7px 3px 7px 8px}
+.row img,.asks img{width:46px;height:46px;border-radius:9px;object-fit:cover;background:var(--sage)}
+.row .t{flex-direction:column;align-items:start;justify-content:center;gap:1px;min-height:46px;text-align:start;padding-inline-start:4px;border-radius:8px}
+.row small{display:flex;align-items:center;gap:5px;font-weight:500}.row small .i{width:16px;height:16px}
+.other{color:#7c4a0d}
+.row .n{font-size:27px;min-width:50px;height:46px;border-radius:10px}.row .n:hover,.row .t:hover{background:var(--sage)}
+.row .tick .i{width:29px;height:29px}
+.grip{height:46px;color:#728077;cursor:grab;touch-action:none;border-radius:8px}.held .grip{cursor:grabbing}
+.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
+.more{display:grid;gap:9px;padding:2px 9px 9px}
+.more video{width:100%;height:min(210px,30dvh);border-radius:11px;background:#0f1c16}
+.strip{position:relative;height:34px;border-radius:9px;background:var(--sage);cursor:pointer;overflow:hidden;touch-action:manipulation}
+.strip i{position:absolute;top:8px;bottom:8px;width:3px;margin-inline-start:-1.5px;border-radius:3px;background:#6f8a78}
+.strip i.on{background:var(--ink);top:4px;bottom:4px;width:5px;margin-inline-start:-2.5px}
 .strip b{position:absolute;top:0;bottom:0;width:2px;background:#d98a24}
-.reps{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;text-align:center;font-weight:700}
-.note{font-size:15px}
-.warn{background:var(--warnbg);color:#6b3f0e;border-radius:12px;padding:10px 12px;font-size:15px}
-.acts{display:flex;flex-wrap:wrap;gap:10px}
-.when{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
-.when label,.field>span{font-weight:700;font-size:15px;display:block;margin-bottom:6px}
-.bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;background:#428157;border-radius:8px;transition:width .3s}
-.bar.wait i{width:35%!important;animation:slide 1.3s ease-in-out infinite alternate}
-@keyframes slide{to{transform:translateX(186%)}}
+.step{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;flex:none}
+.step button{width:46px;height:46px}.step button:hover{background:var(--sage)}
+.step input:not([type=radio]){width:58px;border:0;border-radius:0;padding:0;text-align:center;font-size:24px;font-weight:800;appearance:textfield;-moz-appearance:textfield}
+.step input::-webkit-inner-spin-button{appearance:none;margin:0}.step :focus-visible{outline-offset:-3px}
+.more .go{flex:1}
+.note{background:#fbeedb;color:#6b3f0e;border-radius:10px;padding:8px 10px;font-size:14px}
+.when{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.when button{background:var(--sage);border-radius:12px;padding:0 14px}
+.up{padding:10px 12px;display:grid;gap:7px}.up b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-.stage{background:var(--deep);display:grid;grid-template-columns:auto 116px;justify-content:center;align-items:center;gap:16px;padding:12px var(--gut);margin-inline:calc(-1*var(--gut))}
-.screen{position:relative;border-radius:14px;overflow:hidden;background:#0f1c16;height:min(38dvh,400px);aspect-ratio:9/16;max-width:100%}
-.stage:has(.wide){grid-template-columns:minmax(0,440px) 116px}
-.screen.wide{aspect-ratio:16/9;height:auto;width:100%}
+.pane{grid-row:2/4;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}
+.stage{position:relative;display:grid;place-items:center;overflow:hidden;background:var(--deep);min-height:0;padding:10px;container-type:size}
+.screen{position:relative;overflow:hidden;border-radius:12px;background:#0f1c16;aspect-ratio:9/16;height:min(100cqh,177.7cqw)}
+.screen.wide{aspect-ratio:16/9;height:auto;width:min(100cqw,177.7cqh)}
 .screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.screen span{position:absolute;inset-inline:0;bottom:0;padding:8px;text-align:center;font-size:14px;color:#fff;background:#0f1c16cc}
-.panel{display:grid;gap:24px;padding-top:22px}
-.field{border:0;padding:0;margin:0}
-.field legend{font-weight:700;font-size:16px;padding:0;margin-bottom:10px}
-.field p{font-size:15px;margin-top:8px}
-.designs{display:grid;grid-auto-flow:column;grid-auto-columns:132px;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(-1*var(--gut));padding:4px var(--gut) 8px;scroll-padding-inline:var(--gut)}
-.designs label{scroll-snap-align:start;cursor:pointer;font-size:14px;font-weight:650;line-height:1.25;text-align:center;position:relative}
-.designs img{display:block;width:100%;aspect-ratio:4/3;background:#5f7869;border-radius:12px;margin-bottom:6px}
-.designs :checked+img{box-shadow:0 0 0 2px var(--bg),0 0 0 5px var(--ink)}
-.pick input{position:absolute;opacity:0;pointer-events:none}
-.pick input:focus-visible+*{outline:3px solid #428157;outline-offset:6px}
-.swatches{display:flex;flex-wrap:wrap;gap:8px}
-.swatches label{width:44px;height:44px;display:grid;place-items:center;cursor:pointer;position:relative}
-.swatches span{width:34px;height:34px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #17231e40}
-.swatches :checked+span{box-shadow:inset 0 0 0 1px #17231e40,0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:#e3e7dd;border-radius:13px;padding:4px}
-.seg label{position:relative;cursor:pointer}
-.seg span{display:grid;place-items:center;min-height:42px;border-radius:10px;font-weight:700;font-size:15px;padding:4px}
-.seg :checked+span{background:#fff;box-shadow:0 1px 4px #17231e2e}
-.seg input:focus-visible+span{outline-offset:-2px}
-.dark .seg{background:var(--deep2);grid-auto-flow:row}
-.dark .seg span{color:var(--mist)}
-.dark .seg :checked+span{background:var(--lime);color:var(--ink)}
-.cards{display:grid;gap:10px}
-.cards label{cursor:pointer;position:relative}
-.cards span{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;font-size:15px;color:var(--soft)}
-.cards b{display:block;color:var(--ink);font-size:16px}
-.cards :checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.toggle{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:14px;align-items:center;cursor:pointer;min-height:48px}
-.toggle b{display:block}
-.toggle small{font-size:15px;color:var(--soft)}
-.toggle input{appearance:none;width:52px;height:31px;border-radius:31px;background:#a9b3aa;position:relative;margin:0;cursor:pointer;transition:background .15s}
-.toggle input::after{content:"";position:absolute;width:25px;height:25px;border-radius:50%;background:#fff;top:3px;inset-inline-start:3px;transition:inset-inline-start .15s}
-.toggle input:checked{background:#2f7143}
-.toggle input:checked::after{inset-inline-start:24px}
-.toggles{display:grid;gap:12px}
-.made{background:var(--deep);color:#fff;border-radius:20px;padding:16px;display:grid;gap:14px}
-.made p{color:var(--mist);font-size:15px}
-.made video{max-width:100%;max-height:60dvh;margin:auto;border-radius:12px}
-.made .btn,.made button{width:100%}
-.made button{background:var(--deep2);border-color:#46665a;color:#fff}
-.made .bar{background:var(--deep2)}.made .bar i{background:var(--lime)}
-.pct{font-size:52px;font-weight:800;color:var(--lime);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-#outs{display:grid;gap:14px}
-#outs:empty{display:none}
+#drawing{position:absolute;inset-inline:0;bottom:0;z-index:1;padding:5px;text-align:center;font-size:14px;color:#fff;background:#0f1c16cc}
+#watch{position:absolute;inset:0;width:100%;height:100%;background:var(--deep);z-index:2}
+#making{position:absolute;inset:0;z-index:3;background:#0f1c16f0;color:#fff;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;padding:12px}
+#making .num{font-size:56px;color:var(--lime);line-height:1}#making .bar{width:200px;background:#ffffff30}#making .bar i{background:var(--lime)}#making p{color:var(--mist);font-size:15px;max-width:30ch}
+#making button{background:var(--deep2);border-radius:12px;min-height:44px;padding:0 16px}
+.ctl{padding:9px var(--gut);display:grid;gap:9px;max-height:min(62dvh,420px);overflow-y:auto}
+.tools{display:flex;gap:2px}
+.tool{flex:1 1 0;flex-direction:column;gap:3px;min-height:54px;font-size:13px;font-weight:650;color:var(--soft);border-radius:12px;white-space:nowrap}
+.tool:hover{background:var(--sage)}.tool.on{color:var(--ink);background:var(--sage)}
+.tray{min-height:118px;display:grid;align-content:center}
+.pick label{position:relative;cursor:pointer}.pick input{position:absolute;opacity:0;pointer-events:none}
+.opts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.opts label>span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:58px;border-radius:13px;border:1px solid var(--line);background:#fff;font-weight:700;font-size:14px;text-align:center;line-height:1.1}
+.opts :checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.pick input:focus-visible+span,.pick input:focus-visible+img{outline:3px solid var(--focus);outline-offset:2px}
+.rl{display:grid;grid-template-columns:24px minmax(0,1fr);gap:9px;align-items:center}
+.rl .opts label>span{flex-direction:row;min-height:46px;gap:6px;font-size:15px;padding:2px 4px}
+.designs{display:flex;gap:9px;overflow-x:auto;padding:4px 4px 6px;scroll-snap-type:x proximity;scrollbar-width:thin;margin-inline-end:calc(-1*var(--gut))}
+.designs label{flex:0 0 104px;font-size:13px;font-weight:650;line-height:1.15;text-align:center;scroll-snap-align:start}
+.designs img{width:100%;aspect-ratio:4/3;border-radius:10px;background:#5f7869;margin-bottom:5px}
+.designs :checked+img{box-shadow:0 0 0 2px var(--bg),0 0 0 4.5px var(--ink)}
+.dots{display:flex;justify-content:space-between;max-width:360px;margin-inline:auto;width:100%}
+.dots label{width:44px;height:44px;display:grid;place-items:center}
+.dots span{width:32px;height:32px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px #17231e44}
+.dots :checked+span{box-shadow:inset 0 0 0 1px #17231e44,0 0 0 3px var(--bg),0 0 0 5.5px var(--ink)}
+.field{display:grid;gap:5px;font-weight:700;font-size:15px}.field input{font-weight:400;font-size:16px}
+.made{display:flex;align-items:center;gap:4px;background:var(--deep);color:#fff;border-radius:13px;padding:3px 3px 3px 13px}
+.made>span{flex:1;font-size:15px;font-weight:700;line-height:1.2}.made small{display:block;color:var(--mist);font-weight:400}
+.made button:hover,.made .btn:hover{background:var(--deep2)}
+#after{display:grid;gap:8px}#after .btn,#after button{width:100%}#after .two{display:flex;gap:8px}#after .two button{background:var(--sage);border-radius:13px;min-height:48px;font-size:15px}
 
-.dock{position:fixed;inset-inline:0;bottom:0;z-index:10;background:#f4f5eff2;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px var(--gut) calc(6px + env(safe-area-inset-bottom));display:grid;gap:6px}
-.dock .go{width:100%;min-height:52px;font-size:17px}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.tabs button{border:0;background:none;min-height:48px;padding:4px;color:var(--soft);font-size:15px;position:relative}
-.tabs [aria-current=true]{color:var(--ink)}
-.tabs [aria-current=true]::after{content:"";position:absolute;bottom:4px;width:26px;height:4px;border-radius:4px;background:#428157}
-.wideonly{display:none}
-main{--dock:140px}
-main:not([data-view=clips]) .clips,main:not([data-view=look]) .look,main[data-view=clips] .stage,main[data-view=reel] .stage,main:not([data-view=reel]) .reel{display:none}
-main[data-view=look] .stage{position:sticky;top:0;z-index:4}
+footer{border-top:1px solid var(--line);padding:8px var(--gut) max(6px,env(safe-area-inset-bottom));display:grid;gap:5px}
+footer .go{width:100%}
+main[data-view=sets] .pane,main:not([data-view=sets]) .score,main:not([data-view=sets]) #box,main[data-view=look] #reelctl,main[data-view=reel] #lookctl,.wideonly{display:none}
 
-dialog{border:0;padding:0;width:100%;max-width:none;max-height:88dvh;margin:auto 0 0;border-radius:24px 24px 0 0;background:var(--bg);color:inherit;overflow-y:auto}
+dialog{border:0;padding:0;width:100%;max-width:none;max-height:88dvh;margin:auto 0 0;border-radius:22px 22px 0 0;background:var(--bg);color:inherit;overflow-y:auto}
 dialog::backdrop{background:#0f1c16a6}
-dialog form{display:grid;gap:18px;padding:22px var(--gut) calc(18px + env(safe-area-inset-bottom))}
-dialog .btns{display:grid;gap:8px}
-.shapes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.shapes label{position:relative;cursor:pointer}
-.shapes span{display:grid;grid-template-rows:112px auto auto;justify-items:center;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 6px;font-size:14px;color:var(--soft)}
-.shapes b{color:var(--ink);font-size:17px}
-.shapes i{background:var(--deep);border-radius:8px;height:104px;aspect-ratio:9/16;display:grid;place-items:center}
-.shapes .w i{height:auto;width:112px;aspect-ratio:16/9}
-.shapes i::after{content:"";width:46%;height:10px;border-radius:4px;background:var(--lime);align-self:end;margin-bottom:12px}
-.shapes :checked+span{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-.asks{display:grid;gap:12px;list-style:none;margin:0;padding:0}
-.asks li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;gap:10px}
-.asks .row{grid-template-columns:72px minmax(0,1fr)}
-.asks b{display:block;overflow-wrap:anywhere;line-height:1.25}
-.toast{position:fixed;z-index:30;inset-inline:var(--gut);bottom:calc(var(--toast,150px) + env(safe-area-inset-bottom));margin:auto;width:fit-content;max-width:min(520px,calc(100% - 32px));background:var(--ink);color:#fff;border:0;border-radius:14px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px #0004}
-.toast button{background:none;border:0;color:var(--lime);min-height:44px}
-.toast span{padding-block:8px;white-space:pre-line}
+dialog form{display:grid;gap:14px;padding:20px max(16px,var(--gut)) calc(14px + env(safe-area-inset-bottom))}
+dialog p{color:var(--soft);margin-top:6px;overflow-wrap:anywhere}
+.btns{display:grid;gap:4px}
+.asks{display:grid;gap:9px}
+.asks li{background:#fff;border:1px solid var(--line);border-radius:15px;padding:10px;display:grid;gap:9px}
+.asks .who{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:center}
+.asks b{display:block;overflow-wrap:anywhere;line-height:1.2}
+.asks .opts label>span{flex-direction:row;min-height:46px;gap:6px}
+.toast{position:fixed;z-index:30;inset-inline:16px;bottom:calc(136px + env(safe-area-inset-bottom));margin:auto;width:fit-content;max-width:min(520px,calc(100% - 32px));background:var(--ink);color:#fff;border-radius:14px;padding:6px 6px 6px 16px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 30px #0004}
+.toast button{color:var(--lime);min-height:44px;min-width:44px;padding:0 8px}.toast span{padding-block:8px;white-space:pre-line;overflow-wrap:anywhere}
 
-@media(min-width:1120px){
- :root{--gut:28px}
- main,main[data-view]{--dock:0px;display:grid;grid-template-columns:minmax(360px,1fr) minmax(290px,360px) minmax(330px,380px);grid-template-rows:auto 1fr;column-gap:28px;align-items:start}
- main[data-view] .clips,main[data-view] .look,main[data-view] .reel{display:block}
- main[data-view] .stage{display:grid;position:sticky;top:20px;z-index:1;margin:0;border-radius:22px;padding:20px;grid-column:2;grid-row:1/3}
- main[data-view] .stage{grid-template-columns:minmax(0,1fr);justify-items:center}
- .dark .seg{grid-auto-flow:column;width:240px}
- .screen{height:min(66dvh,570px)}
- .screen.wide{width:100%}
- .clips{grid-column:1;grid-row:1/3}
- .look{grid-column:3;grid-row:1}
- .reel{grid-column:3;grid-row:2}
- .look.panel,.reel.panel{padding-top:0}
- main[data-view] .panel{display:grid}
- .reel.panel{margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}
- .designs{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-columns:auto;overflow:visible;margin:0;padding:4px;gap:14px 12px}
- .dock{display:none}
- .wideonly{display:inline-flex}
- .score{grid-template-columns:minmax(0,1fr) auto;align-items:end;padding:26px}
- .score.empty{grid-template-columns:1fr;justify-items:start;padding-block:48px}
- dialog{width:480px;margin:auto;border-radius:24px}
- dialog form{padding:26px}
- .toast{--toast:24px}
+@media(max-width:359px){header .label{display:none}.tool{font-size:12px}.rl .opts label>span{font-size:14px}.row .n{min-width:42px}}
+@media(min-width:1000px){
+ :root{--gut:20px}
+ main,main[data-view]{grid-template-columns:minmax(330px,430px) minmax(0,1fr) 392px}
+ header{grid-column:1/4;padding-block:9px}
+ main[data-view] .score,main[data-view] #box,main[data-view] #lookctl,main[data-view] #reelctl{display:grid}
+ main[data-view] .score{grid-column:1;margin-inline-end:6px}
+ main[data-view] #box{display:block;grid-column:1;padding-inline-end:6px}
+ footer{grid-column:1;border:0;padding:8px 6px 18px var(--gut)}
+ main[data-view] footer .tools{display:none}
+ main[data-view] .pane{display:contents}
+ .stage{grid-column:2;grid-row:2/5;margin:0 10px 18px;border-radius:20px;padding:20px}
+ .ctl{grid-column:3;grid-row:2/5;align-content:start;padding:0 var(--gut) 18px 6px;gap:14px;max-height:none}
+ #lookctl .tray{order:0;min-height:112px;align-content:start}
+ #lookctl{grid-template-rows:auto auto}
+ .designs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 7px;overflow:visible;margin:0}
+ #makewide{position:sticky;bottom:0}
+ .designs label{font-size:12px}.ctl{gap:10px}
+ .wideonly{display:inline-flex}.narrowonly{display:none}
+ dialog{width:470px;margin:auto;border-radius:22px}
+ .toast{bottom:24px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:3s!important}}
+#lookctl,#reelctl{display:grid;gap:10px}
+/* too short for one screen (phone on its side, heavy zoom): let the page scroll instead */
+@media(max-height:540px){
+ main{height:auto;min-height:100dvh;overflow:visible}
+ #box{overflow:visible}.stage{height:62dvh}.ctl{max-height:none}
+ .empty .score{min-height:70dvh}
+ footer{position:sticky;bottom:0;background:var(--bg);z-index:5}
+ .tool{min-height:44px;flex-direction:row}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}.spin{animation-duration:4s}}
 </style>
 </head>
 <body>
-<header class="top"><h1 class="logo" aria-label="Rep365">REP<i>365</i></h1><button id="new" hidden>New reel</button></header>
-<main id="main" data-view="clips">
-<section class="clips" aria-label="Clips">
- <div class="score" id="score">
-  <svg viewBox="0 0 140 150" fill="none" stroke="#c2fa61" stroke-width="12" aria-hidden="true"><path d="M5 50L60 10l55 40M5 90l55-40 55 40M5 130l55-40 55 40"/></svg>
-  <div aria-live="polite"><strong id="total"></strong><p id="sum"></p></div>
-  <button id="add"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>Add videos</button>
-  <input type="file" id="files" multiple accept="video/*,.mkv,.mov" hidden>
+<!-- Icons: Phosphor (phosphoricons.com), MIT License, Copyright (c) 2023 Phosphor Icons -->
+<svg hidden><symbol id="i-align-bottom" viewBox="0 0 256 256"><path d="M228,216a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,216Zm-92-48V80a20,20,0,0,1,20-20h36a20,20,0,0,1,20,20v88a20,20,0,0,1-20,20H156A20,20,0,0,1,136,168Zm24-4h28V84H160ZM44,168V40A20,20,0,0,1,64,20h36a20,20,0,0,1,20,20V168a20,20,0,0,1-20,20H64A20,20,0,0,1,44,168Zm24-4H96V44H68Z"/></symbol><symbol id="i-align-bottom-fill" viewBox="0 0 256 256"><path d="M224,216a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,216Zm-72-24h40a16,16,0,0,0,16-16V80a16,16,0,0,0-16-16H152a16,16,0,0,0-16,16v96A16,16,0,0,0,152,192Zm-88,0h40a16,16,0,0,0,16-16V40a16,16,0,0,0-16-16H64A16,16,0,0,0,48,40V176A16,16,0,0,0,64,192Z"/></symbol><symbol id="i-align-center-vertical" viewBox="0 0 256 256"><path d="M224,116h-8V72a20,20,0,0,0-20-20H156a20,20,0,0,0-20,20v44H120V48a20,20,0,0,0-20-20H60A20,20,0,0,0,40,48v68H32a12,12,0,0,0,0,24h8v68a20,20,0,0,0,20,20h40a20,20,0,0,0,20-20V140h16v44a20,20,0,0,0,20,20h40a20,20,0,0,0,20-20V140h8a12,12,0,0,0,0-24ZM96,204H64V52H96Zm96-24H160V76h32Z"/></symbol><symbol id="i-align-top" viewBox="0 0 256 256"><path d="M228,40a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,40ZM212,88v88a20,20,0,0,1-20,20H156a20,20,0,0,1-20-20V88a20,20,0,0,1,20-20h36A20,20,0,0,1,212,88Zm-24,4H160v80h28Zm-68-4V216a20,20,0,0,1-20,20H64a20,20,0,0,1-20-20V88A20,20,0,0,1,64,68h36A20,20,0,0,1,120,88ZM96,92H68V212H96Z"/></symbol><symbol id="i-arrow-counter-clockwise" viewBox="0 0 256 256"><path d="M228,128a100,100,0,0,1-98.66,100H128a99.39,99.39,0,0,1-68.62-27.29,12,12,0,0,1,16.48-17.45,76,76,0,1,0-1.57-109c-.13.13-.25.25-.39.37L54.89,92H72a12,12,0,0,1,0,24H24a12,12,0,0,1-12-12V56a12,12,0,0,1,24,0V76.72L57.48,57.06A100,100,0,0,1,228,128Z"/></symbol><symbol id="i-arrow-right" viewBox="0 0 256 256"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></symbol><symbol id="i-caret-left" viewBox="0 0 256 256"><path d="M168.49,199.51a12,12,0,0,1-17,17l-80-80a12,12,0,0,1,0-17l80-80a12,12,0,0,1,17,17L97,128Z"/></symbol><symbol id="i-caret-right" viewBox="0 0 256 256"><path d="M184.49,136.49l-80,80a12,12,0,0,1-17-17L159,128,87.51,56.49a12,12,0,1,1,17-17l80,80A12,12,0,0,1,184.49,136.49Z"/></symbol><symbol id="i-check" viewBox="0 0 256 256"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></symbol><symbol id="i-check-circle" viewBox="0 0 256 256"><path d="M176.49,95.51a12,12,0,0,1,0,17l-56,56a12,12,0,0,1-17,0l-24-24a12,12,0,1,1,17-17L112,143l47.51-47.52A12,12,0,0,1,176.49,95.51ZM236,128A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-24,0a84,84,0,1,0-84,84A84.09,84.09,0,0,0,212,128Z"/></symbol><symbol id="i-check-circle-fill" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></symbol><symbol id="i-circle-notch" viewBox="0 0 256 256"><path d="M236,128a108,108,0,0,1-216,0c0-42.52,24.73-81.34,63-98.9A12,12,0,1,1,93,50.91C63.24,64.57,44,94.83,44,128a84,84,0,0,0,168,0c0-33.17-19.24-63.43-49-77.09A12,12,0,1,1,173,29.1C211.27,46.66,236,85.48,236,128Z"/></symbol><symbol id="i-clock" viewBox="0 0 256 256"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Zm68-84a12,12,0,0,1-12,12H128a12,12,0,0,1-12-12V72a12,12,0,0,1,24,0v44h44A12,12,0,0,1,196,128Z"/></symbol><symbol id="i-device-mobile" viewBox="0 0 256 256"><path d="M176,12H80A28,28,0,0,0,52,40V216a28,28,0,0,0,28,28h96a28,28,0,0,0,28-28V40A28,28,0,0,0,176,12ZM76,76H180V180H76Zm4-40h96a4,4,0,0,1,4,4V52H76V40A4,4,0,0,1,80,36Zm96,184H80a4,4,0,0,1-4-4V204H180v12A4,4,0,0,1,176,220Z"/></symbol><symbol id="i-device-rotate" viewBox="0 0 256 256"><path d="M208.49,224.49l-24,24a12,12,0,0,1-17-17L171,228H80a28,28,0,0,1-28-28V108a12,12,0,0,1,24,0v92a4,4,0,0,0,4,4h91l-3.52-3.51a12,12,0,0,1,17-17l24,24A12,12,0,0,1,208.49,224.49ZM80,76a12,12,0,0,0,8.49-20.49L85,52h91a4,4,0,0,1,4,4v92a12,12,0,0,0,24,0V56a28,28,0,0,0-28-28H85l3.52-3.52a12,12,0,0,0-17-17l-24,24a12,12,0,0,0,0,17l24,24A12,12,0,0,0,80,76Z"/></symbol><symbol id="i-dots-six-vertical" viewBox="0 0 256 256"><path d="M108,60A16,16,0,1,1,92,44,16,16,0,0,1,108,60Zm56,16a16,16,0,1,0-16-16A16,16,0,0,0,164,76ZM92,112a16,16,0,1,0,16,16A16,16,0,0,0,92,112Zm72,0a16,16,0,1,0,16,16A16,16,0,0,0,164,112ZM92,180a16,16,0,1,0,16,16A16,16,0,0,0,92,180Zm72,0a16,16,0,1,0,16,16A16,16,0,0,0,164,180Z"/></symbol><symbol id="i-download-simple" viewBox="0 0 256 256"><path d="M228,144v64a12,12,0,0,1-12,12H40a12,12,0,0,1-12-12V144a12,12,0,0,1,24,0v52H204V144a12,12,0,0,1,24,0Zm-108.49,8.49a12,12,0,0,0,17,0l40-40a12,12,0,0,0-17-17L140,115V32a12,12,0,0,0-24,0v83L96.49,95.51a12,12,0,0,0-17,17Z"/></symbol><symbol id="i-drop-half" viewBox="0 0 256 256"><path d="M134.88,6.17a12,12,0,0,0-13.76,0,259,259,0,0,0-42.18,39C50.85,77.43,36,111.63,36,144a92,92,0,0,0,184,0C220,66.64,138.36,8.6,134.88,6.17ZM194.08,160H140V144h56A68,68,0,0,1,194.08,160ZM140,120V104h47a115,115,0,0,1,5.68,16Zm19.3-58.71A197.29,197.29,0,0,1,173.68,80H140V41.46A243.5,243.5,0,0,1,159.3,61.29ZM60,144c0-33.31,20-63.37,36.7-82.71A243.5,243.5,0,0,1,116,41.46V210.92A68.1,68.1,0,0,1,60,144Zm80,66.92V184h42.94A68,68,0,0,1,140,210.92Z"/></symbol><symbol id="i-drop-half-fill" viewBox="0 0 256 256"><path d="M174,47.75a254.19,254.19,0,0,0-41.45-38.3,8,8,0,0,0-9.18,0A254.19,254.19,0,0,0,82,47.75C54.51,79.32,40,112.6,40,144a88,88,0,0,0,176,0C216,112.6,201.49,79.32,174,47.75ZM56,144c0-57.23,55.47-105,72-118V216A72.08,72.08,0,0,1,56,144Z"/></symbol><symbol id="i-export" viewBox="0 0 256 256"><path d="M220,112v96a20,20,0,0,1-20,20H56a20,20,0,0,1-20-20V112A20,20,0,0,1,56,92H76a12,12,0,0,1,0,24H60v88H196V116H180a12,12,0,0,1,0-24h20A20,20,0,0,1,220,112ZM96.49,72.49,116,53v83a12,12,0,0,0,24,0V53l19.51,19.52a12,12,0,1,0,17-17l-40-40a12,12,0,0,0-17,0l-40,40a12,12,0,1,0,17,17Z"/></symbol><symbol id="i-fast-forward" viewBox="0 0 256 256"><path d="M246.81,111.29,158.63,55.12A19.91,19.91,0,0,0,128,71.84v30L54.63,55.12A19.91,19.91,0,0,0,24,71.84V184.16a19.93,19.93,0,0,0,30.63,16.72L128,154.15v30a19.93,19.93,0,0,0,30.63,16.72l88.18-56.17a19.79,19.79,0,0,0,0-33.42ZM48,176.64V79.36L124.38,128Zm104,0V79.36L228.38,128Z"/></symbol><symbol id="i-fast-forward-fill" viewBox="0 0 256 256"><path d="M256,128a15.76,15.76,0,0,1-7.33,13.34L160.48,197.5A15.91,15.91,0,0,1,136,184.16v-37.3L56.48,197.5A15.91,15.91,0,0,1,32,184.16V71.84A15.91,15.91,0,0,1,56.48,58.5L136,109.14V71.84A15.91,15.91,0,0,1,160.48,58.5l88.19,56.16A15.76,15.76,0,0,1,256,128Z"/></symbol><symbol id="i-file-plus" viewBox="0 0 256 256"><path d="M216.49,79.51l-56-56A12,12,0,0,0,152,20H56A20,20,0,0,0,36,40V216a20,20,0,0,0,20,20H200a20,20,0,0,0,20-20V88A12,12,0,0,0,216.49,79.51ZM160,57l23,23H160ZM60,212V44h76V92a12,12,0,0,0,12,12h48V212Zm104-60a12,12,0,0,1-12,12H140v12a12,12,0,0,1-24,0V164H104a12,12,0,0,1,0-24h12V128a12,12,0,0,1,24,0v12h12A12,12,0,0,1,164,152Z"/></symbol><symbol id="i-film-slate" viewBox="0 0 256 256"><path d="M216,100H132.92l78.14-20.63a12,12,0,0,0,8.52-14.75l-8.16-30a19.94,19.94,0,0,0-24.3-13.95L34.79,60.87a19.74,19.74,0,0,0-12.14,9.27,19.48,19.48,0,0,0-1.95,15L28,112v88a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V112A12,12,0,0,0,216,100ZM124.89,61.91l18.29,10.56-25.95,6.85L98.94,68.76Zm64.45-17,3.91,14.35-17.13,4.52L157.83,53.21ZM66,77.46,84.29,88l-35.4,9.35L45,83ZM204,196H52V124H204Z"/></symbol><symbol id="i-film-slate-fill" viewBox="0 0 256 256"><path d="M216,104H102.09L210,75.51a8,8,0,0,0,5.68-9.84l-8.16-30a15.93,15.93,0,0,0-19.42-11.13L35.81,64.74a15.75,15.75,0,0,0-9.7,7.4,15.51,15.51,0,0,0-1.55,12L32,111.56c0,.14,0,.29,0,.44v88a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V112A8,8,0,0,0,216,104ZM192.16,40l6,22.07L164.57,71,136.44,54.72ZM77.55,70.27l28.12,16.24-59.6,15.73-6-22.08Z"/></symbol><symbol id="i-film-strip" viewBox="0 0 256 256"><path d="M216,36H40A20,20,0,0,0,20,56V200a20,20,0,0,0,20,20H216a20,20,0,0,0,20-20V56A20,20,0,0,0,216,36ZM44,100h72v56H44Zm96-24V60h24V76Zm-24,0H92V60h24Zm0,104v16H92V180Zm24,0h24v16H140Zm0-24V100h72v56Zm72-80H188V60h24ZM68,60V76H44V60ZM44,180H68v16H44Zm144,16V180h24v16Z"/></symbol><symbol id="i-magic-wand" viewBox="0 0 256 256"><path d="M252,152a12,12,0,0,1-12,12H228v12a12,12,0,0,1-24,0V164H192a12,12,0,0,1,0-24h12V128a12,12,0,0,1,24,0v12h12A12,12,0,0,1,252,152ZM56,76H68V88a12,12,0,0,0,24,0V76h12a12,12,0,1,0,0-24H92V40a12,12,0,0,0-24,0V52H56a12,12,0,0,0,0,24ZM184,188h-4v-4a12,12,0,0,0-24,0v4h-4a12,12,0,0,0,0,24h4v4a12,12,0,0,0,24,0v-4h4a12,12,0,0,0,0-24ZM222.14,82.83,82.82,222.14a20,20,0,0,1-28.28,0L33.85,201.46a20,20,0,0,1,0-28.29L173.17,33.86a20,20,0,0,1,28.28,0l20.69,20.68A20,20,0,0,1,222.14,82.83ZM159,112,144,97,53.65,187.31l15,15Zm43.31-43.31-15-15L161,80l15,15Z"/></symbol><symbol id="i-magic-wand-fill" viewBox="0 0 256 256"><path d="M248,152a8,8,0,0,1-8,8H224v16a8,8,0,0,1-16,0V160H192a8,8,0,0,1,0-16h16V128a8,8,0,0,1,16,0v16h16A8,8,0,0,1,248,152ZM56,72H72V88a8,8,0,0,0,16,0V72h16a8,8,0,0,0,0-16H88V40a8,8,0,0,0-16,0V56H56a8,8,0,0,0,0,16ZM184,192h-8v-8a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0v-8h8a8,8,0,0,0,0-16ZM219.31,80,80,219.31a16,16,0,0,1-22.62,0L36.68,198.63a16,16,0,0,1,0-22.63L176,36.69a16,16,0,0,1,22.63,0l20.68,20.68A16,16,0,0,1,219.31,80ZM208,68.69,187.31,48l-32,32L176,100.69Z"/></symbol><symbol id="i-metronome" viewBox="0 0 256 256"><path d="M219.05,201.94l-27.4-86.12,25.23-27.75a12,12,0,0,0-17.76-16.14L183.24,89.39l-15.1-47.45A19.93,19.93,0,0,0,149.08,28H106.91A19.93,19.93,0,0,0,87.85,41.94l-50.91,160A20,20,0,0,0,56,228H200a20,20,0,0,0,19.06-26.06ZM179.25,156H155.12L173,136.34ZM109.83,52h36.33l18.42,57.91L122.69,156H76.74ZM61.47,204l7.63-24H186.89l7.63,24Z"/></symbol><symbol id="i-metronome-fill" viewBox="0 0 256 256"><path d="M187.14,114.84l26.78-29.46a8,8,0,0,0-11.84-10.76l-20.55,22.6-17.2-54.07A15.94,15.94,0,0,0,149.08,32H106.91A15.94,15.94,0,0,0,91.66,43.15l-50.91,160A16,16,0,0,0,56,224H200a16,16,0,0,0,15.25-20.85ZM71.27,160,106.91,48h42.17l20,62.9L124.46,160Zm74.81,0,28.62-31.48,10,31.48Z"/></symbol><symbol id="i-minus" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128Z"/></symbol><symbol id="i-monitor" viewBox="0 0 256 256"><path d="M208,36H48A28,28,0,0,0,20,64V176a28,28,0,0,0,28,28H208a28,28,0,0,0,28-28V64A28,28,0,0,0,208,36Zm4,140a4,4,0,0,1-4,4H48a4,4,0,0,1-4-4V64a4,4,0,0,1,4-4H208a4,4,0,0,1,4,4Zm-40,52a12,12,0,0,1-12,12H96a12,12,0,0,1,0-24h64A12,12,0,0,1,172,228Z"/></symbol><symbol id="i-palette" viewBox="0 0 256 256"><path d="M203.57,51A107.9,107.9,0,0,0,20,128c0,44.72,27.6,82.25,72,97.94A36,36,0,0,0,140,192a12,12,0,0,1,12-12h46.21a35.79,35.79,0,0,0,35.1-28A108.6,108.6,0,0,0,236,127.09,107.23,107.23,0,0,0,203.57,51Zm6.34,95.67a11.91,11.91,0,0,1-11.7,9.3H152a36,36,0,0,0-36,36,12,12,0,0,1-16,11.3c-16.65-5.88-30.65-15.76-40.48-28.56A76,76,0,0,1,44,128a84,84,0,0,1,83.13-84H128a84.35,84.35,0,0,1,84,83.29A84.72,84.72,0,0,1,209.91,146.71ZM144,76a16,16,0,1,1-16-16A16,16,0,0,1,144,76Zm-44,24A16,16,0,1,1,84,84,16,16,0,0,1,100,100Zm0,56a16,16,0,1,1-16-16A16,16,0,0,1,100,156Zm88-56a16,16,0,1,1-16-16A16,16,0,0,1,188,100Z"/></symbol><symbol id="i-palette-fill" viewBox="0 0 256 256"><path d="M200.77,53.89A103.27,103.27,0,0,0,128,24h-1.07A104,104,0,0,0,24,128c0,43,26.58,79.06,69.36,94.17A32,32,0,0,0,136,192a16,16,0,0,1,16-16h46.21a31.81,31.81,0,0,0,31.2-24.88,104.43,104.43,0,0,0,2.59-24A103.28,103.28,0,0,0,200.77,53.89ZM84,168a12,12,0,1,1,12-12A12,12,0,0,1,84,168Zm0-56a12,12,0,1,1,12-12A12,12,0,0,1,84,112Zm44-24a12,12,0,1,1,12-12A12,12,0,0,1,128,88Zm44,24a12,12,0,1,1,12-12A12,12,0,0,1,172,112Z"/></symbol><symbol id="i-play-fill" viewBox="0 0 256 256"><path d="M240,128a15.74,15.74,0,0,1-7.6,13.51L88.32,229.65a16,16,0,0,1-16.2.3A15.86,15.86,0,0,1,64,216.13V39.87a15.86,15.86,0,0,1,8.12-13.82,16,16,0,0,1,16.2.3L232.4,114.49A15.74,15.74,0,0,1,240,128Z"/></symbol><symbol id="i-plus" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></symbol><symbol id="i-resize" viewBox="0 0 256 256"><path d="M136,108H48a12,12,0,0,0-12,12v88a12,12,0,0,0,12,12h88a12,12,0,0,0,12-12V120A12,12,0,0,0,136,108Zm-12,88H60V132h64Zm96-8v12a20,20,0,0,1-20,20H180a12,12,0,0,1,0-24h16v-8a12,12,0,0,1,24,0Zm0-72v24a12,12,0,0,1-24,0V116a12,12,0,0,1,24,0Zm0-60V72a12,12,0,0,1-24,0V60H184a12,12,0,0,1,0-24h16A20,20,0,0,1,220,56Zm-68-8a12,12,0,0,1-12,12H116a12,12,0,0,1,0-24h24A12,12,0,0,1,152,48ZM36,76V56A20,20,0,0,1,56,36H68a12,12,0,0,1,0,24H60V76a12,12,0,0,1-24,0Z"/></symbol><symbol id="i-resize-fill" viewBox="0 0 256 256"><path d="M144,120v88a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V120a8,8,0,0,1,8-8h88A8,8,0,0,1,144,120Zm64,56a8,8,0,0,0-8,8v16H176a8,8,0,0,0,0,16h24a16,16,0,0,0,16-16V184A8,8,0,0,0,208,176Zm0-72a8,8,0,0,0-8,8v32a8,8,0,0,0,16,0V112A8,8,0,0,0,208,104Zm-8-64H184a8,8,0,0,0,0,16h16V72a8,8,0,0,0,16,0V56A16,16,0,0,0,200,40Zm-56,0H112a8,8,0,0,0,0,16h32a8,8,0,0,0,0-16ZM48,88a8,8,0,0,0,8-8V56H72a8,8,0,0,0,0-16H56A16,16,0,0,0,40,56V80A8,8,0,0,0,48,88Z"/></symbol><symbol id="i-selection-background" viewBox="0 0 256 256"><path d="M156,80H48a20,20,0,0,0-20,20V208a20,20,0,0,0,20,20H156a20,20,0,0,0,20-20V100A20,20,0,0,0,156,80Zm-4,124H52V104H152ZM132,40a12,12,0,0,1,12-12h16a12,12,0,0,1,0,24H144A12,12,0,0,1,132,40Zm96,8v8a12,12,0,0,1-24,0V52h-4a12,12,0,0,1,0-24h8A20,20,0,0,1,228,48Zm0,48v16a12,12,0,0,1-24,0V96a12,12,0,0,1,24,0Zm0,56v8a20,20,0,0,1-20,20h-8a12,12,0,0,1,0-24h4v-4a12,12,0,0,1,24,0ZM76,56V48A20,20,0,0,1,96,28h8a12,12,0,0,1,0,24h-4v4a12,12,0,0,1-24,0Z"/></symbol><symbol id="i-sliders-horizontal" viewBox="0 0 256 256"><path d="M40,92H70.06a36,36,0,0,0,67.88,0H216a12,12,0,0,0,0-24H137.94a36,36,0,0,0-67.88,0H40a12,12,0,0,0,0,24Zm64-24A12,12,0,1,1,92,80,12,12,0,0,1,104,68Zm112,96H201.94a36,36,0,0,0-67.88,0H40a12,12,0,0,0,0,24h94.06a36,36,0,0,0,67.88,0H216a12,12,0,0,0,0-24Zm-48,24a12,12,0,1,1,12-12A12,12,0,0,1,168,188Z"/></symbol><symbol id="i-sort-ascending" viewBox="0 0 256 256"><path d="M128,128a12,12,0,0,1-12,12H48a12,12,0,0,1,0-24h68A12,12,0,0,1,128,128ZM48,76H180a12,12,0,0,0,0-24H48a12,12,0,0,0,0,24Zm52,104H48a12,12,0,0,0,0,24h52a12,12,0,0,0,0-24Zm132.49-20.49a12,12,0,0,0-17,0L196,179V112a12,12,0,0,0-24,0v67l-19.51-19.52a12,12,0,0,0-17,17l40,40a12,12,0,0,0,17,0l40-40A12,12,0,0,0,232.49,159.51Z"/></symbol><symbol id="i-speaker-high" viewBox="0 0 256 256"><path d="M157.27,21.22a12,12,0,0,0-12.64,1.31L75.88,76H32A20,20,0,0,0,12,96v64a20,20,0,0,0,20,20H75.88l68.75,53.47A12,12,0,0,0,164,224V32A12,12,0,0,0,157.27,21.22ZM36,100H68v56H36Zm104,99.46L92,162.13V93.87l48-37.33ZM212,128a44,44,0,0,1-11,29.11,12,12,0,1,1-18-15.88,20,20,0,0,0,0-26.43,12,12,0,0,1,18-15.86A43.94,43.94,0,0,1,212,128Zm40,0a83.87,83.87,0,0,1-21.39,56,12,12,0,0,1-17.89-16,60,60,0,0,0,0-80,12,12,0,1,1,17.88-16A83.87,83.87,0,0,1,252,128Z"/></symbol><symbol id="i-stack" viewBox="0 0 256 256"><path d="M234.36,170A12,12,0,0,1,230,186.37l-96,56a12,12,0,0,1-12.1,0l-96-56a12,12,0,0,1,12.09-20.74l90,52.48L218,165.63A12,12,0,0,1,234.36,170ZM218,117.63,128,170.11,38.05,117.63A12,12,0,0,0,26,138.37l96,56a12,12,0,0,0,12.1,0l96-56A12,12,0,0,0,218,117.63ZM20,80a12,12,0,0,1,6-10.37l96-56a12.06,12.06,0,0,1,12.1,0l96,56a12,12,0,0,1,0,20.74l-96,56a12,12,0,0,1-12.1,0l-96-56A12,12,0,0,1,20,80Zm35.82,0L128,122.11,200.18,80,128,37.89Z"/></symbol><symbol id="i-stack-fill" viewBox="0 0 256 256"><path d="M220,169.09l-92,53.65L36,169.09A8,8,0,0,0,28,182.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,169.09Z"/><path d="M220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09Z"/><path d="M28,86.91l96,56a8,8,0,0,0,8.06,0l96-56a8,8,0,0,0,0-13.82l-96-56a8,8,0,0,0-8.06,0l-96,56a8,8,0,0,0,0,13.82Z"/></symbol><symbol id="i-star" viewBox="0 0 256 256"><path d="M243,96a20.33,20.33,0,0,0-17.74-14l-56.59-4.57L146.83,24.62a20.36,20.36,0,0,0-37.66,0L87.35,77.44,30.76,82A20.45,20.45,0,0,0,19.1,117.88l43.18,37.24-13.2,55.7A20.37,20.37,0,0,0,79.57,233L128,203.19,176.43,233a20.39,20.39,0,0,0,30.49-22.15l-13.2-55.7,43.18-37.24A20.43,20.43,0,0,0,243,96ZM172.53,141.7a12,12,0,0,0-3.84,11.86L181.58,208l-47.29-29.08a12,12,0,0,0-12.58,0L74.42,208l12.89-54.4a12,12,0,0,0-3.84-11.86L41.2,105.24l55.4-4.47a12,12,0,0,0,10.13-7.38L128,41.89l21.27,51.5a12,12,0,0,0,10.13,7.38l55.4,4.47Z"/></symbol><symbol id="i-star-fill" viewBox="0 0 256 256"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></symbol><symbol id="i-text-t" viewBox="0 0 256 256"><path d="M212,56V88a12,12,0,0,1-24,0V68H140V188h20a12,12,0,0,1,0,24H96a12,12,0,0,1,0-24h20V68H68V88a12,12,0,0,1-24,0V56A12,12,0,0,1,56,44H200A12,12,0,0,1,212,56Z"/></symbol><symbol id="i-text-t-fill" viewBox="0 0 256 256"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM184,96a8,8,0,0,1-16,0V88H136v88h12a8,8,0,0,1,0,16H108a8,8,0,0,1,0-16h12V88H88v8a8,8,0,0,1-16,0V80a8,8,0,0,1,8-8h96a8,8,0,0,1,8,8Z"/></symbol><symbol id="i-timer" viewBox="0 0 256 256"><path d="M128,44a96,96,0,1,0,96,96A96.11,96.11,0,0,0,128,44Zm0,168a72,72,0,1,1,72-72A72.08,72.08,0,0,1,128,212ZM164.49,99.51a12,12,0,0,1,0,17l-28,28a12,12,0,0,1-17-17l28-28A12,12,0,0,1,164.49,99.51ZM92,16A12,12,0,0,1,104,4h48a12,12,0,0,1,0,24H104A12,12,0,0,1,92,16Z"/></symbol><symbol id="i-trash" viewBox="0 0 256 256"><path d="M216,48H180V36A28,28,0,0,0,152,8H104A28,28,0,0,0,76,36V48H40a12,12,0,0,0,0,24h4V208a20,20,0,0,0,20,20H192a20,20,0,0,0,20-20V72h4a12,12,0,0,0,0-24ZM100,36a4,4,0,0,1,4-4h48a4,4,0,0,1,4,4V48H100Zm88,168H68V72H188ZM116,104v64a12,12,0,0,1-24,0V104a12,12,0,0,1,24,0Zm48,0v64a12,12,0,0,1-24,0V104a12,12,0,0,1,24,0Z"/></symbol><symbol id="i-warning-circle-fill" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm-8,56a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm8,104a12,12,0,1,1,12-12A12,12,0,0,1,128,184Z"/></symbol><symbol id="i-waveform" viewBox="0 0 256 256"><path d="M60,96v64a12,12,0,0,1-24,0V96a12,12,0,0,1,24,0ZM88,20A12,12,0,0,0,76,32V224a12,12,0,0,0,24,0V32A12,12,0,0,0,88,20Zm40,32a12,12,0,0,0-12,12V192a12,12,0,0,0,24,0V64A12,12,0,0,0,128,52Zm40,32a12,12,0,0,0-12,12v64a12,12,0,0,0,24,0V96A12,12,0,0,0,168,84Zm40-16a12,12,0,0,0-12,12v96a12,12,0,0,0,24,0V80A12,12,0,0,0,208,68Z"/></symbol><symbol id="i-x" viewBox="0 0 256 256"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></symbol></svg>
+<main id="main" data-view="sets">
+<header><h1 class="logo" aria-label="Rep365">REP<i>365</i></h1>
+ <button class="sq" id="sort" hidden title="Sort by time" aria-label="Sort by time" data-ic="sort-ascending"><span class="label">Sort by time</span></button>
+ <button class="sq" id="new" hidden title="New reel" aria-label="New reel" data-ic="file-plus"><span class="label">New reel</span></button></header>
+<section class="score" id="score" aria-label="Push-ups"><strong class="num" id="total" aria-live="polite"></strong><p id="sum"></p><button id="add" data-ic="plus"></button><input type="file" id="files" multiple accept="video/*,.mkv,.mov" hidden></section>
+<section id="box" aria-label="Sets"><div id="uploads"></div><ol id="list"></ol></section>
+<div class="pane">
+ <section class="stage" aria-label="Preview"><div class="screen" id="screen"><span id="drawing" hidden>Updating preview…</span></div>
+  <video id="watch" controls playsinline hidden></video>
+  <div id="making" role="status" hidden><span class="num" id="pct"></span><div class="bar"><i id="pctbar"></i></div><p>Making your reel. Keep Rep365 running on your computer.</p><button id="cancel" data-ic="x">Cancel</button></div></section>
+ <div class="ctl">
+  <div id="after" hidden></div>
+  <section id="lookctl" aria-label="Look"><div class="tray">
+   <fieldset data-tray="style"><legend class="sr">Counter design</legend><div class="designs pick" id="designs"></div></fieldset>
+   <fieldset data-tray="accent"><legend class="sr">Counter colour</legend><div class="dots pick" id="accents"></div></fieldset>
+   <fieldset data-tray="size"><legend class="sr">Counter size</legend><div id="size"></div></fieldset>
+   <fieldset data-tray="position"><legend class="sr">Counter place</legend><div id="position"></div><p class="small" id="posnote" style="text-align:center" hidden></p></fieldset>
+   <label class="field" data-tray="title">Title on the reel<input id="title" maxlength="60" autocomplete="off" enterkeyhint="done" placeholder="Optional"></label>
+   <fieldset data-tray="blur"><legend class="sr">Space around clips that don't match the reel's shape</legend><div id="blur"></div></fieldset></div>
+   <nav class="tools" id="looktools" aria-label="Look tools"></nav></section>
+  <section id="reelctl" aria-label="Reel"><div id="outs"></div>
+   <fieldset class="rl"><legend class="sr">Shape</legend><span data-ic="device-rotate" title="Shape"></span><div id="orientation"></div></fieldset>
+   <fieldset class="rl"><legend class="sr">Longest length</legend><span data-ic="timer" title="Longest length"></span><div id="seconds"></div></fieldset>
+   <fieldset class="rl"><legend class="sr">Editing</legend><span data-ic="film-strip" title="Editing"></span><div id="mode"></div></fieldset>
+   <fieldset class="rl"><legend class="sr">Sound</legend><span data-ic="speaker-high" title="Sound"></span><div class="opts pick" id="sound"></div></fieldset>
+   <p class="small" id="length"></p><button id="makewide" class="go wideonly"></button></section>
  </div>
- <div class="head" id="head"><h2>Sets</h2><div><button id="sort" hidden>Sort by time</button><button id="all" class="go wideonly">Confirm all</button></div></div>
- <div id="uploads"></div>
- <ol id="list"></ol>
-</section>
-<section class="stage dark" aria-label="Preview"><div class="screen" id="screen"><span id="drawing" hidden>Updating preview…</span></div><div id="shape"></div></section>
-<section class="look panel" aria-label="Look">
- <fieldset class="field"><legend>Counter</legend><div class="designs pick" id="designs"></div></fieldset>
- <fieldset class="field"><legend>Colour</legend><div class="swatches pick" id="accents"></div></fieldset>
- <fieldset class="field"><legend>Size</legend><div id="size"></div></fieldset>
- <fieldset class="field" id="posfield"><legend>Position</legend><div id="position"></div></fieldset>
- <p id="posnote" hidden></p>
- <label class="field"><span>Title on the reel (optional)</span><input id="title" maxlength="60" autocomplete="off" enterkeyhint="done"></label>
- <label class="toggle"><span><b>Blurred background</b><small>Fills the space around clips that don't match the reel's shape. Off leaves it black.</small></span><input type="checkbox" id="blur" role="switch"></label>
-</section>
-<section class="reel panel" aria-label="Reel">
- <div id="making" class="made" role="status" hidden><div class="pct" id="pct"></div><div class="bar"><i id="pctbar"></i></div><p>Making your reel. Keep the app running on your computer.</p><button id="cancel">Cancel</button></div>
- <div id="outs"></div>
- <fieldset class="field"><legend>Longest length</legend><div id="seconds"></div><p id="length"></p></fieldset>
- <fieldset class="field"><legend>Editing</legend><div class="cards pick" id="mode"></div></fieldset>
- <div class="toggles"><h3>Sound</h3>
-  <label class="toggle"><span><b>Rep sounds</b><small>A tick on every rep and a chime on the last one.</small></span><input type="checkbox" id="rep_sounds" role="switch"></label>
-  <label class="toggle"><span><b>Original audio</b><small>Speeds up with the video but keeps its pitch.</small></span><input type="checkbox" id="original_audio" role="switch"></label></div>
- <button id="makewide" class="go wideonly">Make reel</button>
-</section>
+</div>
+<footer><button class="go" id="next"></button><nav class="tools" id="views" aria-label="Steps"></nav></footer>
 </main>
-<div class="dock" id="dock"><button class="go" id="next"></button><nav class="tabs" aria-label="Steps"><button data-go="clips">Clips</button><button data-go="look">Look</button><button data-go="reel">Reel</button></nav></div>
 
-<dialog id="dates" aria-labelledby="dates-h"><form><div><h2 id="dates-h"></h2><p id="dates-p"></p></div><ul class="asks" id="asks"></ul><div class="btns"><button class="go" id="keep"></button><button type="button" class="quiet" id="none">Leave all out</button></div></form></dialog>
-<dialog id="ask" aria-labelledby="ask-h"><form><h2 id="ask-h">Vertical or landscape?</h2><div class="shapes pick">
- <label><input type="radio" name="out" value="vertical"><span><i></i><b>Vertical</b>1080 × 1920</span></label>
- <label class="w"><input type="radio" name="out" value="landscape"><span><i></i><b>Landscape</b>1920 × 1080</span></label></div>
- <div class="btns"><button class="go">Make reel</button><button type="button" class="quiet" data-close>Not yet</button></div></form></dialog>
-<dialog id="fresh" aria-labelledby="fresh-h"><form><div><h2 id="fresh-h">Start a new reel?</h2><p id="fresh-p" style="margin-top:8px;overflow-wrap:anywhere"></p></div><div class="btns"><button class="go">Start new reel</button><button type="button" class="quiet" data-close>Keep this one</button></div></form></dialog>
-<div class="toast" id="toast" role="alert" hidden><span id="say"></span><button id="undo" hidden>Undo</button><button id="shut">Close</button></div>
+<dialog id="dates" aria-labelledby="dates-h"><form><div><h2 id="dates-h"></h2><p id="dates-p"></p></div><ul class="asks" id="asks"></ul><div class="btns"><button class="go" id="keep"></button><button type="button" class="plain" id="none">Leave all out</button></div></form></dialog>
+<dialog id="fresh" aria-labelledby="fresh-h"><form><div><h2 id="fresh-h">Start a new reel?</h2><p id="fresh-p"></p></div><div class="btns"><button class="go" data-ic="file-plus">Start new reel</button><button type="button" class="plain" data-close>Keep this one</button></div></form></dialog>
+<div class="toast" id="toast" role="alert" hidden><span id="say"></span><button id="undo" hidden>Undo</button><button id="shut" aria-label="Close" data-ic="x"></button></div>
 <div class="sr" id="live" aria-live="assertive"></div>
 <script>
 {
@@ -251,8 +210,15 @@ let data, options;
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const make = (tag, props = {}, ...kids) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids); return el };
 const plural = (n, word) => n + ' ' + word + (n === 1 ? '' : 's');
-const grip = '<svg width="18" height="22" viewBox="0 0 18 22" fill="currentColor" aria-hidden="true"><circle cx="5" cy="4" r="2"/><circle cx="13" cy="4" r="2"/><circle cx="5" cy="11" r="2"/><circle cx="13" cy="11" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="13" cy="18" r="2"/></svg>';
-const play = '<svg width="26" height="26" viewBox="0 0 26 26" fill="#fff" aria-hidden="true"><path d="M8 5l13 8-13 8z"/></svg>';
+const ic = (name, more = '') => `<svg class="i ${more}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+for (const el of document.querySelectorAll('[data-ic]')) el.insertAdjacentHTML('afterbegin', ic(el.dataset.ic));
+const wideNow = matchMedia('(min-width:1000px)');
+// Redraw a button only when it really changes, so focus and hover stay put.
+function face(el, icon, text, after) {
+  const key = icon + '|' + text + '|' + !!after;
+  if (el.dataset.face === key) return;
+  el.dataset.face = key; el.textContent = text; if (icon) el.insertAdjacentHTML(after ? 'beforeend' : 'afterbegin', ic(icon));
+}
 
 // ---- talking to the server
 async function api(path, body) {
@@ -296,12 +262,9 @@ function guess(c) {
 let uploads = [], sending = false;
 function drawUploads() {
   $('uploads').replaceChildren(...uploads.map(u => {
-    const bar = make('div', {className: 'bar' + (u.sent < 1 ? '' : ' wait')}, make('i'));
+    const bar = make('div', {className: 'bar'}, make('i'));
     bar.firstChild.style.width = 100 * u.sent + '%';
-    const card = make('div', {className: 'card'}, make('div', {}, make('b', {textContent: u.file.name}), make('small', {className: 'soft', style: 'display:block', textContent: !u.active ? 'Waiting' : u.sent < 1 ? 'Copying ' + Math.round(100 * u.sent) + '%' : 'Preparing the video'})), bar);
-    card.style.marginBottom = '12px';
-    card.style.overflowWrap = 'anywhere';
-    return card;
+    return make('div', {className: 'set up'}, make('b', {textContent: u.file.name}), make('small', {textContent: !u.active ? 'Waiting' : u.sent < 1 ? 'Copying ' + Math.round(100 * u.sent) + '%' : 'Preparing the video…'}), bar);
   }));
 }
 function push(u) {
@@ -317,7 +280,7 @@ function push(u) {
 }
 async function upload(files) {
   uploads.push(...files.map(file => ({file, sent: 0})));
-  drawUploads(); show('clips');
+  drawUploads(); show('sets');
   if (sending) return;
   sending = true;
   const failed = [];
@@ -343,19 +306,19 @@ async function settle() {
   $('dates-p').textContent = missing === odd.length ? 'The videos don\'t say. Your answer decides their place in the reel.' : 'Today is ' + day(Date.now() / 1000) + '. Do you want them in this reel?'.replace('them', odd.length === 1 ? 'it' : 'them');
   const label = () => {
     const n = [...choice.values()].filter(Boolean).length;
-    $('keep').textContent = n === odd.length ? (n === 1 ? 'Keep it' : 'Keep all ' + n) : n ? 'Keep ' + n + ', leave out ' + (odd.length - n) : 'Leave ' + (odd.length === 1 ? 'it' : 'all') + ' out';
-    $('none').hidden = !n;
+    const word = n === odd.length ? (n === 1 ? 'Keep it' : 'Keep all ' + n) : n ? 'Keep ' + n + ', leave out ' + (odd.length - n) : 'Leave ' + (odd.length === 1 ? 'it' : 'all') + ' out';
+    face($('keep'), n ? 'check' : 'x', word); $('none').hidden = !n;
   };
   $('asks').replaceChildren(...odd.map((c, i) => {
     const text = make('div', {}, make('b', {textContent: c.name}), make('small', {className: 'other', textContent: c.time ? 'Filmed ' + day(c.time, true) + ', ' + clock(c.time) : 'No filming time in the file'}));
-    const thumb = make('div', {className: 'thumb'}, make('img', {src: `/clips/${c.id}/thumb`, alt: ''}));
-    const li = make('li', {}, make('div', {className: 'row'}, thumb, text));
+    const thumb = make('img', {src: `/clips/${c.id}/thumb`, alt: ''});
+    const li = make('li', {}, make('div', {className: 'who'}, thumb, text));
     if (!c.time) {
       const input = make('input', {type: 'datetime-local', step: 1, required: true, id: 'when' + i, value: guess(c) ? toField(guess(c)) : ''});
       fields.set(c.id, input);
       li.append(make('label', {className: 'field'}, make('span', {textContent: 'Filming time'}), input));
     }
-    const pick = segment('keep' + i, [[true, 'Keep'], [false, 'Leave out']], v => { choice.set(c.id, v); if (fields.has(c.id)) fields.get(c.id).required = v; label() });
+    const pick = segment('keep' + i, [[true, 'Keep', 'check'], [false, 'Leave out', 'x']], v => { choice.set(c.id, v); if (fields.has(c.id)) fields.get(c.id).required = v; label() });
     pick.set(true); li.append(pick.el);
     return li;
   }));
@@ -400,29 +363,20 @@ async function confirmSets(clips) {
   for (const id in counts) clearTimeout(timers.get(id));
   try { await send('confirm', {counts}); for (const id in counts) if (typed.get(id) === counts[id]) typed.delete(id); draw() } catch (e) { tell(e) }
 }
+let opened = null;
+function toggle(id) {
+  opened = opened === id ? null : id;
+  for (const [key, card] of cards) { const on = key === opened, box = card.q('.more'); if (box.hidden === on) { box.replaceChildren(...(on ? details(key) : [])); box.hidden = !on } }
+  draw();
+  if (opened) requestAnimationFrame(() => cards.get(id)?.el.scrollIntoView({block: 'nearest', behavior: 'smooth'}));
+}
 function buildCard(id) {
-  const el = make('li', {className: 'card'});
-  el.innerHTML = `<div class="row"><button class="thumb" aria-label="Check reps"><img alt="">${play}</button><div><h3></h3><small class="time"></small><small class="state"></small></div><button class="grip" aria-label="Move this set. Use the up and down arrow keys.">${grip}</button></div>
-  <div class="bar wait"><i></i></div>
-  <div class="tally"><div class="step"><button aria-label="One fewer">−</button><input type="number" inputmode="numeric" min="0" max="10000" step="1"><button aria-label="One more">+</button></div><button class="ok"></button></div>
-  <button class="open" aria-expanded="false"></button><div class="more" hidden></div>`;
+  const el = make('li', {className: 'set'});
+  el.innerHTML = `<div class="row"><img alt=""><button class="t"><span></span><small></small></button><button class="n num"></button><button class="tick sq"></button><button class="grip" title="Drag to reorder">${ic('dots-six-vertical')}</button></div><div class="more" hidden></div>`;
   const q = s => el.querySelector(s), get = () => data.clips.find(c => c.id === id);
-  const [less, more] = el.querySelectorAll('.step button'), input = q('.step input');
   q('img').src = `/clips/${id}/thumb`;
-  less.onclick = () => setCount(id, Math.max(0, shown(get()) - 1));
-  more.onclick = () => setCount(id, Math.min(10000, shown(get()) + 1));
-  input.onfocus = () => input.select();
-  input.oninput = () => { if (input.value !== '' && input.validity.valid) setCount(id, +input.value) };
-  input.onblur = () => draw();
-  input.onkeydown = e => { if (e.key === 'Enter') input.blur() };
-  q('.ok').onclick = () => confirmSets([get()]);
-  const open = () => {
-    const box = q('.more'), on = box.hidden;
-    if (on) box.replaceChildren(...details(id)); else box.replaceChildren();
-    box.hidden = !on; q('.open').setAttribute('aria-expanded', on); draw();
-    if (on) box.scrollIntoView({block: 'nearest', behavior: 'smooth'});
-  };
-  q('.open').onclick = q('.thumb').onclick = open;
+  q('.t').onclick = q('.n').onclick = () => toggle(id);
+  q('.tick').onclick = () => { const c = get(); if (settled(c)) setCount(id, c.count); else confirmSets([c]) };
   q('.grip').onpointerdown = e => drag(e, el);
   q('.grip').onkeydown = e => {
     const by = {ArrowUp: -1, ArrowDown: 1}[e.key]; if (!by) return;
@@ -431,55 +385,69 @@ function buildCard(id) {
     if (j < 0 || j >= ids.length) return;
     ids.splice(i, 1); ids.splice(j, 0, id); reorder(ids, j).then(() => q('.grip').focus());
   };
-  return {el, q, input, less, more, update(c, i) {
-    const n = shown(c), sure = settled(c);
-    q('h3').textContent = 'Set ' + (i + 1);
-    const t = q('.time');
-    t.textContent = c.time ? (isToday(c.time) ? 'Today' : day(c.time)) + ', ' + clock(c.time) : 'No filming time';
-    t.classList.toggle('other', !isToday(c.time));
-    q('.state').textContent = !c.counted ? 'Counting reps…' : c.duration.toFixed(0) + ' s · ' + (c.marks.length ? c.marks.length + ' detected' : 'none detected');
-    q('.bar').hidden = c.counted; q('.tally').hidden = q('.open').hidden = !c.counted;
-    q('.thumb').disabled = !c.counted;
-    if (document.activeElement !== input) input.value = n;
-    input.setAttribute('aria-label', 'Push-ups in set ' + (i + 1));
-    less.disabled = !n;
-    const ok = q('.ok'); ok.textContent = sure ? '✓ Confirmed' : 'Confirm'; ok.classList.toggle('done', sure); ok.disabled = sure;
-    const isOpen = !q('.more').hidden, open = q('.open');
-    open.textContent = isOpen ? 'Hide video' : c.warning && !sure ? 'Worth checking: watch the reps' : 'Watch the reps';
-    open.classList.toggle('check', !!c.warning && !sure && !isOpen);
-    if (isOpen) q('.more').refresh?.(c);
+  let seen;
+  return {el, q, update(c, i) {
+    const n = shown(c), sure = settled(c), name = 'Set ' + (i + 1), check = c.warning && !sure, open = opened === id;
+    const key = [n, sure, i, c.time, c.counted, open, check].join();
+    if (key === seen) return;
+    seen = key;
+    q('.t span').textContent = name;
+    q('.t small').innerHTML = check && c.counted ? ic('warning-circle-fill', 'amb') : '';
+    q('.t small').append(make('span', {className: isToday(c.time) ? '' : 'other', textContent: !c.counted ? 'Counting reps…' : c.time ? (isToday(c.time) ? 'Today' : day(c.time)) + ', ' + clock(c.time) : 'No filming time'}));
+    q('.t').setAttribute('aria-label', name + (check ? ', worth checking' : '') + '. Watch the reps.');
+    for (const b of [q('.t'), q('.n')]) { b.setAttribute('aria-expanded', open); b.disabled = !c.counted }
+    if (c.counted) q('.n').textContent = n; else q('.n').innerHTML = ic('circle-notch', 'spin');
+    q('.n').setAttribute('aria-label', n + ' push-ups. Change the number.');
+    const tick = q('.tick');
+    tick.hidden = !c.counted;
+    tick.innerHTML = ic(sure ? 'check-circle-fill' : 'check-circle', sure ? 'okd' : '');
+    tick.title = sure ? 'Confirmed' : 'Confirm'; tick.setAttribute('aria-label', 'Confirm ' + name); tick.setAttribute('aria-pressed', sure);
+    q('.grip').setAttribute('aria-label', 'Move ' + name + '. Use the up and down arrow keys.');
+    q('.more').fresh?.(c);
   }};
 }
 function details(id) {
-  const c = data.clips.find(c => c.id === id), marks = c.marks;
+  const c = data.clips.find(c => c.id === id), marks = c.marks, out = [];
   const video = make('video', {src: `/clips/${id}/video`, controls: true, playsInline: true, muted: true, preload: 'metadata', poster: `/clips/${id}/thumb`});
-  const out = [video];
+  out.push(video);
+  const input = make('input', {type: 'number', inputMode: 'numeric', min: 0, max: 10000, step: 1, value: shown(c)}); input.setAttribute('aria-label', 'Push-ups in this set');
+  const icon = (name, label, act) => { const b = make('button', {className: 'sq', title: label, onclick: act}); b.setAttribute('aria-label', label); b.innerHTML = ic(name); return b };
+  const now = () => shown(data.clips.find(c => c.id === id));
+  const less = icon('minus', 'One fewer', () => setCount(id, Math.max(0, now() - 1))), more = icon('plus', 'One more', () => setCount(id, Math.min(10000, now() + 1)));
+  input.onfocus = () => input.select();
+  input.oninput = () => { if (input.value !== '' && input.validity.valid) setCount(id, +input.value) };
+  input.onblur = () => input.value = now();
+  input.onkeydown = e => { if (e.key === 'Enter') input.blur() };
+  const line = make('div', {className: 'line'}, make('div', {className: 'step'}, less, input, more));
   if (marks.length) {
-    const strip = make('div', {className: 'strip'}), head = make('b'), ticks = marks.map(t => { const i = make('i'); i.style.left = 100 * t / c.duration + '%'; return i });
+    const strip = make('div', {className: 'strip', title: 'Tap a line to replay that rep'}), head = make('b'), ticks = marks.map(t => { const i = make('i'); i.style.left = 100 * t / c.duration + '%'; return i });
     strip.append(...ticks, head);
-    const label = make('span', {textContent: 'Tap a line to replay that rep'});
+    const label = make('small', {textContent: 'Replay reps', ariaLive: 'polite'});
     let at = -1;
     const jump = k => {
       at = Math.max(0, Math.min(marks.length - 1, k));
       const gap = at ? marks[at] - marks[at - 1] : (marks[1] ?? marks[0] + 1) - marks[0];
       video.currentTime = Math.max(0, marks[at] - Math.min(1.5, gap)); video.playbackRate = gap < .55 ? .25 : .65; video.play().catch(() => {});
-      ticks.forEach((t, i) => t.classList.toggle('on', i === at)); label.textContent = 'Rep ' + (at + 1) + ' of ' + marks.length + ', slowed down';
+      ticks.forEach((t, i) => t.classList.toggle('on', i === at)); label.textContent = 'Rep ' + (at + 1) + ' of ' + marks.length;
     };
     strip.onclick = e => { const r = strip.getBoundingClientRect(), t = (e.clientX - r.left) / r.width * c.duration; jump(marks.reduce((b, m, i) => Math.abs(m - t) < Math.abs(marks[b] - t) ? i : b, 0)) };
     video.ontimeupdate = () => head.style.left = 100 * video.currentTime / c.duration + '%';
-    const back = make('button', {textContent: 'Previous'}), next = make('button', {textContent: 'Next'});
-    back.onclick = () => jump(at < 0 ? 0 : at - 1); next.onclick = () => jump(at + 1);
-    out.push(strip, make('div', {className: 'reps'}, back, label, next));
+    out.push(strip);
+    line.append(icon('caret-left', 'Previous rep', () => jump(at < 0 ? 0 : at - 1)), label, icon('caret-right', 'Next rep', () => jump(at + 1)));
   }
-  if (c.warning) out.push(make('p', {className: 'warn', textContent: c.warning.trim()}));
-  if (c.count !== marks.length) out.push(make('p', {className: 'note', textContent: 'Your number differs from the ' + marks.length + ' detected, so the counter\'s timing is estimated for this set.'}));
-  const field = make('input', {type: 'datetime-local', step: 1, id: 'time' + id.slice(0, 8), value: c.time ? toField(c.time) : ''}), save = make('button', {textContent: 'Save'});
-  save.onclick = () => field.value && act('time', {id, time: fromField(field.value)});
-  out.push(make('div', {className: 'when'}, make('div', {}, make('label', {htmlFor: field.id, textContent: 'Filmed'}), field), save));
-  const again = make('button', {textContent: 'Count again'}), remove = make('button', {textContent: 'Remove set'});
-  again.onclick = async () => { again.disabled = true; again.textContent = 'Counting…'; await act('analyze', {id}); const card = cards.get(id); if (card && !card.q('.more').hidden) card.q('.more').replaceChildren(...details(id)) };
-  remove.onclick = async () => { await act('remove', {id}); if (!data.clips.some(c => c.id === id)) toast('Set removed.', () => act('restore', {id})) };
-  out.push(make('div', {className: 'acts'}, again, remove), make('p', {className: 'note', textContent: c.name, style: 'overflow-wrap:anywhere'}));
+  out.push(line);
+  const guessNote = make('p', {className: 'small', textContent: 'Your number differs from the ' + marks.length + ' detected, so the counter\'s timing is estimated for this set.'});
+  if (c.warning) out.push(make('p', {className: 'note', textContent: c.warning.trim()}));
+  out.push(guessNote);
+  const field = make('input', {type: 'datetime-local', step: 1, value: c.time ? toField(c.time) : ''}), save = make('button', {textContent: 'Save'}); field.setAttribute('aria-label', 'Filming time');
+  const when = make('div', {className: 'when', hidden: true}, field, save);
+  save.onclick = () => { if (field.value) act('time', {id, time: fromField(field.value)}); when.hidden = true };
+  const again = icon('arrow-counter-clockwise', 'Count again', async () => { again.disabled = true; again.innerHTML = ic('circle-notch', 'spin'); await act('analyze', {id}); if (opened === id) { cards.get(id)?.q('.more').replaceChildren(...details(id)); draw() } });
+  const ok = make('button', {className: 'go'}); ok.onclick = () => { const c = data.clips.find(c => c.id === id); if (!settled(c)) confirmSets([c]); toggle(id) };
+  out.push(when, make('div', {className: 'line'}, again, icon('clock', 'Change filming time', () => { when.hidden = !when.hidden; if (!when.hidden) field.focus() }),
+    icon('trash', 'Remove set', async () => { opened = null; await act('remove', {id}); if (!data.clips.some(c => c.id === id)) toast('Set removed.', () => act('restore', {id})) }), ok));
+  const fresh = c => { const n = shown(c); if (document.activeElement !== input) input.value = n; less.disabled = !n; guessNote.hidden = n === marks.length; face(ok, 'check', settled(c) ? 'Done' : 'Confirm ' + n) };
+  fresh(c); queueMicrotask(() => { const box = cards.get(id)?.q('.more'); if (box) box.fresh = fresh });
   return out;
 }
 async function reorder(ids, to) {
@@ -492,17 +460,17 @@ function drag(e, el) {
   if (e.button || data.clips.length < 2 || main.dataset.busy) return;
   e.preventDefault();
   const handle = e.currentTarget, id = e.pointerId;
-  for (const c of cards.values()) if (!c.q('.more').hidden) { c.q('.more').hidden = true; c.q('.more').replaceChildren(); c.q('.open').setAttribute('aria-expanded', false) }
-  draw();
+  if (opened) toggle(opened);
+  const box = $('box'), own = getComputedStyle(box).overflowY === 'auto', view = own ? box : document.scrollingElement;
   handle.setPointerCapture(id);
-  const els = [...list.children], from = els.indexOf(el), boxes = els.map(x => { const r = x.getBoundingClientRect(); return {top: r.top + scrollY, h: r.height} });
-  const gap = 12, startY = boxes[from].top + 40, mid = boxes[from].h / 2;
+  const els = [...list.children], from = els.indexOf(el), boxes = els.map(x => { const r = x.getBoundingClientRect(); return {top: r.top + view.scrollTop, h: r.height} });
+  const gap = 7, grab = e.clientY + view.scrollTop - boxes[from].top, mid = boxes[from].h / 2;
   let y = e.clientY, to = from, frame;
   el.classList.add('held'); list.classList.add('moving');
   const step = () => {
-    const edge = 90, low = innerHeight - (matchMedia('(min-width:1120px)').matches ? 0 : $('dock').offsetHeight);
-    if (y < edge) scrollBy(0, -Math.ceil((edge - y) / 7)); else if (y > low - edge) scrollBy(0, Math.ceil((y - low + edge) / 7));
-    const top = y + scrollY - (startY - boxes[from].top);
+    const area = box.getBoundingClientRect(), high = own ? area.top : 0, low = own ? area.bottom : innerHeight - 110, edge = 50;
+    if (y < high + edge) view.scrollTop -= Math.ceil((high + edge - y) / 6); else if (y > low - edge) view.scrollTop += Math.ceil((y - low + edge) / 6);
+    const top = y + view.scrollTop - grab;
     el.style.transform = `translateY(${top - boxes[from].top}px)`;
     const centre = top + mid;
     to = 0;
@@ -538,29 +506,47 @@ function set(k, v) {
   }, k === 'title' ? 500 : 120);
 }
 async function flush() { while (Object.keys(local).length || typed.size) await wait(60) }
+function choice(kind, name, value, text, icon, change, shrink) {
+  const input = make('input', {type: kind, name, value}), span = make('span');
+  if (icon) span.innerHTML = ic(icon);
+  if (shrink) span.firstChild.style.transform = `scale(${shrink})`;
+  span.append(text); input.onchange = () => change(input.checked);
+  return make('label', {}, input, span);
+}
 function segment(name, pairs, change) {
-  const el = make('div', {className: 'seg pick'});
-  el.append(...pairs.map(([v, text]) => { const input = make('input', {type: 'radio', name, value: v}); input.onchange = () => change(v); return make('label', {}, input, make('span', {textContent: text})) }));
+  const el = make('div', {className: 'opts pick'});
+  el.append(...pairs.map(([v, text, icon, shrink]) => choice('radio', name, v, text, icon, () => change(v), shrink)));
   return {el, set: v => { for (const i of el.querySelectorAll('input')) i.checked = i.value === String(v) }};
 }
+const LOOK = {style: ['Design', 'magic-wand'], accent: ['Colour', 'palette'], size: ['Size', 'resize'], position: ['Place', 'align-bottom'], title: ['Title', 'text-t'], blur: ['Edges', 'drop-half']};
+const VIEWS = {sets: ['Sets', 'stack'], look: ['Look', 'magic-wand'], reel: ['Reel', 'film-slate']};
+let tool = 'style';
+function toolbar(el, items, press) {
+  el.append(...Object.entries(items).map(([key, [text]]) => { const b = make('button', {className: 'tool', onclick: () => press(key)}); b.dataset.go = key; return b }));
+  return on => { for (const b of el.children) { const [text, icon] = items[b.dataset.go], sel = b.dataset.go === on; b.classList.toggle('on', sel); b.setAttribute(el.id === 'views' ? 'aria-current' : 'aria-pressed', sel); face(b, sel ? icon + '-fill' : icon, text) } };
+}
+let markTools, markViews;
 const segs = {};
 function build() {
   const add = (id, key, pairs) => { segs[key] = segment(key, pairs, v => set(key, v)); $(id).append(segs[key].el) };
-  add('shape', 'orientation', [['vertical', 'Vertical'], ['landscape', 'Landscape']]);
-  add('size', 'size', [['small', 'Small'], ['medium', 'Medium'], ['large', 'Large']]);
-  add('position', 'position', [['top', 'Top'], ['middle', 'Middle'], ['bottom', 'Bottom']]);
+  add('orientation', 'orientation', [['vertical', 'Vertical', 'device-mobile'], ['landscape', 'Landscape', 'monitor']]);
+  add('size', 'size', [['small', 'Small', 'resize', .65], ['medium', 'Medium', 'resize', .9], ['large', 'Large', 'resize', 1.15]]);
+  add('position', 'position', [['top', 'Top', 'align-top'], ['middle', 'Middle', 'align-center-vertical'], ['bottom', 'Bottom', 'align-bottom']]);
+  add('blur', 'blur', [[true, 'Blurred', 'drop-half-fill'], [false, 'Black', 'selection-background']]);
   add('seconds', 'seconds', [30, 40, 50, 60].map(n => [n, n + ' s']));
+  add('mode', 'mode', [['highlights', 'Highlights', 'star'], ['timelapse', 'Timelapse', 'fast-forward']]);
+  for (const [k, text, icon] of [['rep_sounds', 'Rep ticks', 'metronome'], ['original_audio', 'Original audio', 'waveform']]) { const l = choice('checkbox', k, 1, text, icon, on => set(k, on)); l.firstChild.id = k; $('sound').append(l) }
+  markTools = toolbar($('looktools'), LOOK, k => { tool = k; draw() });
+  markViews = toolbar($('views'), VIEWS, show);
   $('designs').append(...options.styles.map(s => { const input = make('input', {type: 'radio', name: 'style', value: s.id}); input.onchange = () => set('style', s.id); return make('label', {}, input, make('img', {alt: '', loading: 'lazy'}), s.name) }));
   $('accents').append(...options.accents.map(a => { const input = make('input', {type: 'radio', name: 'accent', value: a.hex}); input.setAttribute('aria-label', a.name); input.onchange = () => set('accent', a.hex); const dot = make('span', {title: a.name}); dot.style.setProperty('--c', a.hex); return make('label', {}, input, dot) }));
-  $('mode').append(...[['highlights', 'Highlights', 'The last reps of each set. The count jumps over what is skipped.'], ['timelapse', 'Timelapse', 'Every second of every set, sped up to fit.']].map(([v, name, text]) => { const input = make('input', {type: 'radio', name: 'mode', value: v}); input.onchange = () => set('mode', v); return make('label', {}, input, make('span', {}, make('b', {textContent: name}), text)) }));
-  for (const k of ['blur', 'rep_sounds', 'original_audio']) $(k).onchange = () => set(k, $(k).checked);
   $('title').oninput = () => set('title', $('title').value);
 }
 
 // ---- live preview: the next one loads behind the current one
 let wanted, drawn;
 function drawPreview() {
-  const wide = S('orientation') === 'landscape', visible = $('screen').offsetParent !== null;
+  const wide = S('orientation') === 'landscape', visible = $('screen').offsetParent !== null && $('watch').hidden;
   $('screen').classList.toggle('wide', wide);
   if (!visible || Object.keys(local).length || data.preview === wanted) return;
   const key = wanted = data.preview;
@@ -574,86 +560,95 @@ function drawPreview() {
 }
 
 // ---- drawing everything from the current state
-let outsKey = '';
+let outsKey = '', watchKey = '', viewing = null;     // viewing: the finished reel on the stage, or null
 function draw() {
   if (!data || !options) return;
   const clips = data.clips, n = clips.length, total = clips.reduce((t, c) => t + shown(c), 0);
   const open = clips.filter(c => c.counted && !settled(c)), busy = clips.some(c => !c.counted) || data.pending.length || uploads.length;
-  const ready = n && !busy && !open.length && total, making = data.job.state === 'running';
-  const fresh = Object.values(data.exports).some(x => !x.stale);
-  const empty = !n && !uploads.length && !data.pending.length;
-  $('score').classList.toggle('empty', empty);
-  $('total').textContent = empty ? 'Turn push-ups into a reel' : total;
-  $('sum').textContent = empty ? 'Add one video per set, in any order. Rep365 counts the reps and puts the sets in the order you filmed them.' : (total === 1 ? 'push-up' : 'push-ups') + ' in ' + plural(n, 'set') + (open.length ? ', ' + open.length + ' to confirm' : ready ? ', all confirmed' : '');
-  $('add').classList.toggle('go', empty);
-  $('new').hidden = empty && !Object.keys(data.exports).length;
-  $('head').hidden = !n; $('sort').hidden = !data.dragged;
-  $('all').hidden = !open.length; $('all').textContent = open.length === 1 ? 'Confirm it' : 'Confirm all ' + open.length;
+  const ready = n && !busy && !open.length && total, making = data.job.state === 'running', wide = wideNow.matches;
+  const made = Object.entries(data.exports), fresh = made.some(([, x]) => !x.stale), empty = !n && !uploads.length && !data.pending.length;
+  if (viewing && !data.exports[viewing]) viewing = null;
+  main.classList.toggle('empty', empty && (wide || main.dataset.view === 'sets'));
+  if (empty) $('total').innerHTML = 'Turn <span style="white-space:nowrap">push-ups</span> into a reel'; else $('total').textContent = total;
+  $('sum').textContent = empty ? 'Add one video per set, in any order. Rep365 counts the reps and puts the sets in the order you filmed them.' : (total === 1 ? 'push-up in ' : 'push-ups in ') + plural(n, 'set') + (open.length ? ', ' + open.length + ' to check' : ready ? ', all confirmed' : '');
+  face($('add'), 'plus', empty ? 'Add videos' : 'Add');
+  $('new').hidden = empty && !made.length; $('sort').hidden = !data.dragged;
   clips.forEach((c, i) => {
     if (!cards.has(c.id)) cards.set(c.id, buildCard(c.id));
     const card = cards.get(c.id);
     if (list.children[i] !== card.el) list.insertBefore(card.el, list.children[i] ?? null);
     card.update(c, i);
   });
-  for (const [id, card] of cards) if (!clips.some(c => c.id === id)) { card.el.remove(); cards.delete(id) }
+  for (const [id, card] of cards) if (!clips.some(c => c.id === id)) { card.el.remove(); cards.delete(id); if (opened === id) opened = null }
 
+  // Tools sit by the thumb on a phone and above their options on a laptop.
+  if (wide === ($('lookctl').firstElementChild !== $('looktools'))) $('lookctl')[wide ? 'prepend' : 'append']($('looktools'));
   for (const k in segs) segs[k].set(S(k));
-  for (const i of document.querySelectorAll('[name=style],[name=accent],[name=mode]')) i.checked = i.value === S(i.name);
+  for (const i of document.querySelectorAll('[name=style],[name=accent]')) i.checked = i.value === S(i.name);
   const hex = S('accent').slice(1);
   for (const l of $('designs').children) { const src = `/designs/${l.firstChild.value}.png?accent=${hex}`, img = l.children[1]; if (img.getAttribute('src') !== src) img.src = src }
   const style = options.styles.find(s => s.id === S('style'));
-  $('posfield').hidden = style.full; $('posnote').hidden = !style.full;
-  $('posnote').textContent = style.name + ' uses the whole frame, so it has no position to choose.';
+  $('position').hidden = style.full; $('posnote').hidden = !style.full;
+  $('posnote').textContent = style.name + ' fills the whole frame, so there is no place to choose.';
   if (document.activeElement !== $('title')) $('title').value = S('title');
-  for (const k of ['blur', 'rep_sounds', 'original_audio']) $(k).checked = S(k);
-  $('length').textContent = data.length ? data.length + 1 < S('seconds') ? 'Your clips are short, so this reel will run about ' + Math.round(data.length) + ' seconds.' : 'This reel will run ' + Math.round(data.length) + ' seconds.' : '';
+  for (const k of ['rep_sounds', 'original_audio']) $(k).checked = S(k);
+  for (const el of document.querySelectorAll('[data-tray]')) el.hidden = el.dataset.tray !== tool;
+  $('length').textContent = (S('mode') === 'highlights' ? 'The last reps of each set.' : 'Every second of every set, sped up to fit.') + (data.length ? ' Runs about ' + Math.round(data.length) + ' s' + (data.length + 1 < S('seconds') ? ', because your clips are short.' : '.') : '');
 
+  const onReel = wide || main.dataset.view === 'reel', showing = onReel && viewing && !making ? data.exports[viewing] : null;
   $('making').hidden = !making;
   const pct = Math.round(100 * (data.job.progress ?? 0));
   $('pct').textContent = pct + '%'; $('pctbar').style.width = pct + '%';
-  drawOuts(making);
-  for (const b of [$('makewide')]) { b.disabled = making || !ready; b.textContent = making ? 'Making your reel…' : ready ? (fresh ? 'Make another version' : 'Make reel') : n ? open.length ? 'Confirm every set to make the reel' : 'Counting reps…' : 'Add videos to make a reel' }
+  const src = showing ? '/exports/' + showing.name : '';
+  if (src !== watchKey) { watchKey = src; $('watch').pause(); if (src) $('watch').src = src; else $('watch').removeAttribute('src') }
+  $('watch').hidden = $('after').hidden = !showing;
+  $('lookctl').hidden = $('reelctl').hidden = !!showing;
+  drawOuts(made, making, showing);
+  for (const el of [$('box'), $('score'), document.querySelector('.ctl')]) el.inert = making;
   main.dataset.busy = making ? '1' : '';
-  for (const s of document.querySelectorAll('.clips,.look')) s.inert = making;
 
-  const view = main.dataset.view, next = $('next');
-  next.disabled = false; next.hidden = empty && view === 'clips';
-  if (view === 'reel') { next.textContent = making ? 'Making your reel… ' + pct + '%' : ready ? (fresh ? 'Make another version' : 'Make reel') : open.length ? 'Confirm ' + plural(open.length, 'set') + ' first' : n ? 'Counting reps…' : 'Add videos first'; next.disabled = making || (n && busy); next.onclick = ready ? askShape : () => show('clips') }
-  else if (view === 'look') { next.textContent = 'Next: length and sound'; next.onclick = () => show('reel') }
-  else if (busy && !open.length) { next.textContent = 'Counting reps…'; next.disabled = true }
-  else if (open.length) { next.textContent = open.length === 1 ? 'Confirm the last set' : 'Confirm all ' + plural(open.length, 'set'); next.onclick = () => confirmSets(open) }
-  else { next.textContent = 'Next: choose the look'; next.onclick = () => show('look') }
-  for (const b of document.querySelectorAll('.tabs button')) b.setAttribute('aria-current', b.dataset.go === view);
+  const view = main.dataset.view, next = $('next'), again = fresh ? 'Make another version' : 'Make reel';
+  face($('makewide'), ready && !making ? 'export' : '', making ? 'Making your reel…' : ready ? again : n ? open.length ? 'Confirm every set first' : 'Counting reps…' : 'Add videos first');
+  $('makewide').disabled = making || !ready;
+  next.disabled = false; next.hidden = (empty && (wide || view === 'sets')) || (wide && !open.length) || (!wide && view === 'reel' && !!showing);
+  const go = (icon, text, act, after) => { face(next, icon, text, after); next.onclick = act; next.disabled = !act };
+  if (making && !wide) go('', 'Making your reel… ' + pct + '%');
+  else if (wide || view === 'sets') { if (open.length) go('check', open.length === 1 ? 'Confirm the last set' : 'Confirm all ' + plural(open.length, 'set'), () => { if (opened) toggle(opened); confirmSets(open) }); else if (busy) go('', 'Counting reps…'); else go('arrow-right', 'Choose the look', () => show('look'), true) }
+  else if (view === 'look') go('arrow-right', 'Length and sound', () => show('reel'), true);
+  else if (ready) go('export', again, () => start(S('orientation')));
+  else if (n && !open.length) go('', 'Counting reps…');
+  else go('stack', open.length ? 'Confirm ' + plural(open.length, 'set') + ' first' : 'Add videos first', () => show('sets'));
+  markViews(view); markTools(tool);
   drawPreview();
   if (making) watch();
 }
-function drawOuts(making) {
-  const key = JSON.stringify([data.exports, making]);
+function drawOuts(made, making, showing) {
+  const key = JSON.stringify([data.exports, making, viewing, !!showing]);
   if (key === outsKey) return;
   outsKey = key;
-  const made = Object.entries(data.exports);
+  const facts = x => x.w + ' × ' + x.h + ', ' + Math.round(x.duration) + ' s, ' + (x.size / 1e6).toFixed(0) + ' MB';
+  const save = (x, cls, text) => { const a = make('a', {className: cls, href: '/exports/' + x.name + '?download', download: x.name, title: 'Download'}); a.innerHTML = ic('download-simple'); a.append(text); return a };
   $('outs').replaceChildren(...made.map(([shape, x]) => {
-    const video = make('video', {src: '/exports/' + x.name, controls: true, playsInline: true, preload: 'metadata'});
-    const box = make('div', {className: 'made'}, make('div', {}, make('h2', {textContent: x.stale ? 'Earlier ' + shape + ' reel' : 'Your ' + shape + ' reel is ready'}), make('p', {textContent: (x.stale ? 'Made before your latest changes. ' : '') + x.w + ' × ' + x.h + ', ' + Math.round(x.duration) + ' s, ' + (x.size / 1e6).toFixed(0) + ' MB'})), video, make('a', {className: 'btn go', href: '/exports/' + x.name + '?download', download: x.name, textContent: 'Download'}));
-    const other = shape === 'vertical' ? 'landscape' : 'vertical';
-    if (!data.exports[other] && !making) { const b = make('button', {textContent: 'Make the ' + other + ' one too'}); b.onclick = () => start(other); box.append(b) }
-    return box;
+    const watch = make('button', {className: 'sq', title: 'Watch', onclick: () => { viewing = shape; draw() }}); watch.innerHTML = ic('play-fill'); watch.setAttribute('aria-label', 'Watch the ' + shape + ' reel');
+    const get = save(x, 'btn sq', ''); get.setAttribute('aria-label', 'Download the ' + shape + ' reel');
+    return make('div', {className: 'made'}, make('span', {textContent: (shape === 'vertical' ? 'Vertical' : 'Landscape') + ' reel'}, make('small', {textContent: x.stale ? 'Before your latest changes' : facts(x)})), watch, get);
   }));
+  if (!showing) return $('after').replaceChildren();
+  const other = viewing === 'vertical' ? 'landscape' : 'vertical', two = make('div', {className: 'two'});
+  const change = make('button', {onclick: () => { viewing = null; draw() }}); face(change, 'sliders-horizontal', 'Change settings'); two.append(change);
+  if (!data.exports[other]) { const b = make('button', {onclick: () => start(other)}); face(b, other === 'vertical' ? 'device-mobile' : 'monitor', 'Make ' + other + ' too'); two.append(b) }
+  $('after').replaceChildren(make('div', {}, make('h2', {textContent: showing.stale ? 'Earlier ' + viewing + ' reel' : 'Your reel is ready'}), make('p', {className: 'small', textContent: facts(showing)})), save(showing, 'btn go', 'Download'), two);
 }
 function show(view) {
   if (main.dataset.view === view) return;
   main.dataset.view = view;
-  if (!matchMedia('(min-width:1120px)').matches) scrollTo(0, 0);
-  draw();
+  if (view !== 'reel') viewing = null;
+  scrollTo(0, 0); draw();
 }
 
 // ---- making it
-function askShape() {
-  for (const i of document.querySelectorAll('[name=out]')) i.checked = i.value === S('orientation');
-  $('ask').showModal();
-}
 async function start(orientation) {
-  try { await flush(); take(await api('/reel/render', {orientation, revision: data.revision})); show('reel'); $('making').scrollIntoView({block: 'center', behavior: 'smooth'}) } catch (e) { tell(e); take(await api('/reel')) }
+  try { await flush(); take(await api('/reel/render', {orientation, revision: data.revision})); viewing = null; show('reel'); draw() } catch (e) { tell(e); take(await api('/reel')) }
 }
 let watching = false;
 async function watch() {
@@ -666,30 +661,27 @@ async function watch() {
   }
   watching = false;
   if (data.job.state === 'failed') toast(data.job.error);
-  if (data.job.state === 'done') { $('outs').scrollIntoView({block: 'start', behavior: 'smooth'}); $('live').textContent = 'Your reel is ready.' }
+  if (data.job.state === 'done') { if (main.dataset.view !== 'reel' && !wideNow.matches) show('reel'); viewing = data.job.orientation; draw(); $('live').textContent = 'Your reel is ready.' }
 }
-$('ask').querySelector('form').onsubmit = e => { e.preventDefault(); const v = document.querySelector('[name=out]:checked').value; $('ask').close(); start(v) };
-$('makewide').onclick = askShape;
+$('makewide').onclick = () => start(S('orientation'));
 $('cancel').onclick = () => api('/reel/cancel', {}).catch(tell);
 $('new').onclick = () => {
   const n = data.clips.length + data.pending.length, made = Object.keys(data.exports).length;
   $('fresh-p').textContent = (n || data.removed.length ? 'This deletes the app\'s own copies of these videos' + (data.removed.length ? ', including sets you removed' : '') + ' from your computer. If you have already cleared them from your phone, save them first. ' : '') + (made ? 'Finished reels stay in ' + data.folder + '.' : 'You haven\'t made a reel from them yet.');
   $('fresh').showModal();
 };
-$('fresh').querySelector('form').onsubmit = async e => { e.preventDefault(); $('fresh').close(); await act('new'); wanted = null; show('clips'); scrollTo(0, 0) };
+$('fresh').querySelector('form').onsubmit = async e => { e.preventDefault(); $('fresh').close(); await act('new'); wanted = null; viewing = null; show('sets') };
 for (const b of document.querySelectorAll('[data-close]')) b.onclick = () => b.closest('dialog').close();
-for (const b of document.querySelectorAll('.tabs button')) b.onclick = () => show(b.dataset.go);
 $('add').onclick = () => $('files').click();
 $('files').onchange = e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) upload(f) };
 $('sort').onclick = () => act('sort');
-$('all').onclick = () => confirmSets(data.clips.filter(c => c.counted && !settled(c)));
 let over = 0;
 const hasFiles = e => e.dataTransfer?.types.includes('Files');
 addEventListener('dragenter', e => { if (hasFiles(e)) { over++; document.body.classList.add('over') } });
 addEventListener('dragleave', e => { if (hasFiles(e) && --over <= 0) { over = 0; document.body.classList.remove('over') } });
 addEventListener('dragover', e => { if (hasFiles(e)) e.preventDefault() });
 addEventListener('drop', e => { if (!hasFiles(e)) return; e.preventDefault(); over = 0; document.body.classList.remove('over'); const f = [...e.dataTransfer.files]; if (f.length && data?.job.state !== 'running') upload(f) });
-addEventListener('resize', () => data && options && drawPreview());
+addEventListener('resize', () => draw());
 
 (async () => {
   try { [options, data] = await Promise.all([api('/designs'), api('/reel')]); build(); draw(); settle() } catch (e) { tell(e) }

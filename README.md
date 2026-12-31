@@ -15,10 +15,12 @@ The first launch installs the Python packages and Google's MediaPipe Pose Landma
 
 ## Make a reel
 
-1. **Clips.** Add one video per set, in any order. Sets are sorted by the time they were filmed. If a clip was not filmed today, or has no filming time, the app asks before counting it. Drag a card by its handle to change the order. **Sort by time** undoes that.
-2. **Check the counts.** Watch the reps, correct the number and confirm each set, or confirm them all. A zero or a low number can mean the detector lost you. A reel can only be made from confirmed sets.
+The page has three steps: **Sets**, **Look** and **Reel**. On a wide screen they sit side by side.
+
+1. **Sets.** Add one video per set, in any order. Sets are sorted by the time they were filmed. If a clip was not filmed today, or has no filming time, the app asks before counting it. Drag a card by its handle to change the order. **Sort by time** undoes that.
+2. **Check the counts.** Tap a set to watch its reps and correct the number. Tick it when it is right, or confirm them all. An amber mark means the detector was unsure. A zero or a low number can mean the detector lost you. A reel can only be made from confirmed sets.
 3. **Look.** Choose one of ten counters, its colour, size and position, an optional title, and whether empty space is blurred or black. The preview is drawn by the same code as the export.
-4. **Reel.** Choose a longest length of 30, 40, 50 or 60 seconds, highlights or timelapse, and sound. Pick vertical or landscape, then download the MP4.
+4. **Reel.** Choose a longest length of 30, 40, 50 or 60 seconds, highlights or timelapse, and sound. Pick vertical or landscape, make the reel, then download the MP4.
 
 The counter runs to the reel's total. If you correct a count, the timing of that set is estimated and the app says so.
 
@@ -44,7 +46,7 @@ The height of the nose, eyes and ears gives a second timeline that can fill reps
 | `reel.py` | Edit planning, rendering and sound |
 | `index.html` | The interface |
 
-Fonts in `fonts/` are under the SIL Open Font License.
+Fonts in `fonts/` are under the SIL Open Font License. Icons are from [Phosphor](https://phosphoricons.com), MIT License.
 
 ## Tests
 
