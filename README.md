@@ -1,36 +1,59 @@
-# Rep365 · Laptop prototype
+# Rep365
 
-Turn Android videos into a muted portrait Reel locally. This is a Windows prototype for reviewing prerecorded sets.
+A push-up counter and reel maker that runs on your own computer. Add videos of your sets, check the count, pick a counter design and export a Full HD reel, vertical or landscape.
 
 ## Start
 
-Install Python 3.13 with the py launcher and an FFmpeg build with ffprobe, libx264 and drawtext on PATH. Double-click [Start-Rep365.cmd](Start-Rep365.cmd), then open http://127.0.0.1:5368. Keep the console open while working. Ctrl+C stops it.
+You need Python 3.13 and FFmpeg (with ffprobe and libx264) on PATH.
 
-First launch installs the Python dependencies and Google's MediaPipe Pose Landmarker Lite model under %LOCALAPPDATA%\Rep365. After setup the app can work offline. Keep it on localhost.
+- **Windows:** double-click [Start-Rep365.cmd](Start-Rep365.cmd).
+- **Linux:** run `./start-rep365.sh`.
 
-## Make a Reel
+Then open http://127.0.0.1:5368 and keep the console open while you work. Ctrl+C stops the app.
 
-1. Copy recordings from the phone. Choose the workout date and check the challenge day. The suggested start is 31 December 2026. Earlier dates default to Day 1 for practice.
-2. Drop in one video per set. Wait while each file is copied, converted and analyzed. The selected date applies to the entire batch. Check the order using the arrows, especially if the recording time is missing.
-3. Replay detected completions, compare with your independent tally, edit the number and **confirm each set**. Check even confident suggestions. A zero or a short count can mean a tracking failure.
-4. Choose highlights for the end of each set or timelapse for full footage. Generate the Reel, preview it and download the MP4. Posting is manual.
+The first launch installs the Python packages and Google's MediaPipe Pose Landmarker Lite model. After that the app works offline. It only answers to this computer. The layout fits phones, but opening it from one is not supported yet.
 
-The output targets about 30 seconds, with extra time for set transitions and the final hold. The counter follows detected completions. If the total differs from the detected count, the Reel labels the timing as estimated. It interpolates between detections or spreads the count across the clip when fewer than two markers exist. Recount refreshes markers and keeps already confirmed totals. Regenerate the Reel after edits.
+## Make a reel
 
-## Storage and limits
+The page has three steps: **Sets**, **Look** and **Reel**. On a wide screen they sit side by side.
 
-Originals, silent review copies, dated JSON records and exports stay in %USERPROFILE%\Rep365Private by default. Removing a set only unlinks it. Keep independent backups and monitor disk space. The app does not upload recordings. Use one tab at a time.
+1. **Sets.** Add one video per set, in any order. Sets are sorted by the time they were filmed. If a clip was not filmed today, or has no filming time, the app asks before counting it. Drag a card by its handle to change the order. **Sort by time** undoes that.
+2. **Check the counts.** Tap a set to watch its reps and correct the number. Tick it when it is right, or confirm them all. An amber mark means the detector was unsure. A zero or a low number can mean the detector lost you. A reel can only be made from confirmed sets.
+3. **Look.** Choose one of ten counters, its colour, size and position, an optional title, and whether empty space is blurred or black. The preview is drawn by the same code as the export.
+4. **Reel.** Choose a longest length of 30, 40, 50 or 60 seconds, highlights or timelapse, and sound. Pick vertical or landscape, make the reel, then download the MP4.
 
-The app scans small grayscale frames from the original video for rapid repeated motion. It normally samples pose at 12 fps and automatically switches to 30 or 60 fps for fast clips. Recount uses the saved original too. Marker times follow the original timeline. Rapid reps replay at quarter speed. The scan adds decoding time and cannot restore movements that an edit has removed. It uses elbow extension and shoulder height above the wrists to identify the direction of repeated image motion. When that signal correlates with pose and produces at least three cycles it takes priority. Otherwise it uses elbow cycles, falling back to shoulder motion. Camera motion, pauses, partial framing and other people can cause misses or false positives. Review the first and last reps. Exact duplicate files are blocked within a day. Edited copies and overlapping clips need manual review. Live Android capture, automatic splitting of several sets in a file and phone-side rendering are future work.
+The counter runs to the reel's total. If you correct a count, the timing of that set is estimated and the app says so.
 
-### Head tracking
+## Storage
 
-The median vertical position of visible nose, eye and ear landmarks provides a second timeline. A downward excursion followed by a rebound proposes one rep. Longer tracking gaps reset the cycle. When enough head movements line up with the whole-frame detector, the app uses head motion to fill missing repetitions between visual detections. This reduces false counts from walking into frame. It can still miss the first or last rep, so review the boundaries. For existing clips, click Recount. A confirmed manual total stays unchanged until you edit it.
+Everything is in `Rep365Private` in your home folder. Set `REP365_HOME` to use another folder. The app holds one reel at a time, in `reel.json`.
+
+**New reel deletes the app's copies of the current videos**, including sets you removed, after asking. Finished MP4s stay. Copies still listed by an older `YYYY-MM-DD.json` day record are kept. The first time this version starts, it opens the latest of those day records as the current reel.
+
+## How counting works
+
+The app scans small grayscale frames of the original for repeated motion and samples pose at 12 fps, or 30 to 60 fps for fast clips. It uses elbow extension and shoulder height to tell the direction of that motion. When the two agree and give at least three cycles, repeated motion wins. Otherwise it uses elbow cycles, then shoulder motion.
+
+The height of the nose, eyes and ears gives a second timeline that can fill reps missed between visual detections. Camera movement, pauses, partial framing and other people can all cause mistakes, so check the first and last rep.
+
+## Files
+
+| File | Job |
+| --- | --- |
+| `app.py` | Web server, the current reel, uploads |
+| `motion.py` | Rep detection |
+| `counter.py` | The ten counter designs |
+| `reel.py` | Edit planning, rendering and sound |
+| `index.html` | The interface |
+
+Fonts in `fonts/` are under the SIL Open Font License. Icons are from [Phosphor](https://phosphoricons.com), MIT License.
 
 ## Tests
 
-After setup, run the following in PowerShell from this folder.
+    .venv/bin/python -m unittest -v
+
+On Windows, from PowerShell:
 
     & "$env:LOCALAPPDATA\Rep365\venv\Scripts\python.exe" -m unittest -v
 
-The tests exercise synthetic movement traces and a local video workflow. See [plan.md](plan.md) and [list.md](list.md) for scope and progress.
+[plan.md](plan.md) and [list.md](list.md) hold the original challenge plan and the activity log.
