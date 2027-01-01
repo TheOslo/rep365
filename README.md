@@ -13,6 +13,10 @@ Then open http://127.0.0.1:5368 and keep the console open while you work. Ctrl+C
 
 The first launch installs the Python packages and Google's MediaPipe Pose Landmarker Lite model. After that the app works offline. It only answers to this computer. The layout fits phones, but opening it from one is not supported yet.
 
+## On a phone
+
+[web/](web/README.md) is a test version that runs entirely in the browser, with no server and no uploads. [web/HANDOFF.md](web/HANDOFF.md) explains how to put it online with Vercel.
+
 ## Make a reel
 
 The page has three steps: **Sets**, **Look** and **Reel**. On a wide screen they sit side by side.
