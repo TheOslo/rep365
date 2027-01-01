@@ -4,16 +4,16 @@ A test of running all of Rep365 on a phone: it reads the videos, counts the reps
 
 ## Run it
 
-    npm install
+    npm ci
     npm start
 
-Then open http://localhost:5370. The first build downloads Google's pose model and checks it. Phones need an https address, because browsers only offer their video tools on secure pages. `localhost` counts as secure.
+You need Node 26. Then open http://localhost:5370. The first build downloads Google's pose model and checks it. Phones need an https address, because browsers only offer their video tools on secure pages. `localhost` counts as secure.
 
 Add `?cpu` to the address to run the pose model on the processor instead of the graphics chip.
 
 ## Host it on Vercel
 
-Create a project with `web` as its root folder. `vercel.json` has the build settings. It also sends a security header that stops the page from contacting any other site. That matters here: the pose library tries to report usage to Google, and the header blocks it.
+Follow [HANDOFF.md](HANDOFF.md). In short: create a project with `web` as its root folder. `vercel.json` has the build settings. It also sends a security header that stops the page from contacting any other site. That matters here: the pose library tries to report usage to Google, and the header blocks it.
 
 ## Files
 

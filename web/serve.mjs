@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('dist', import.meta.url));
 const config = JSON.parse(await readFile(new URL('vercel.json', import.meta.url)));
 const headers = Object.fromEntries(config.headers[0].headers.map(h => [h.key, h.value]));
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.wasm': 'application/wasm', '.woff2': 'font/woff2' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.wasm': 'application/wasm', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' };
 const port = Number(process.env.PORT || 5370);
 
 createServer(async (req, res) => {

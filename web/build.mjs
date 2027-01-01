@@ -29,9 +29,15 @@ await build({
   absWorkingDir: here('.').pathname, entryPoints: ['src/main.js', 'src/worker.js'],
   bundle: true, minify: true, format: 'esm', target: ['chrome107', 'safari16.4', 'firefox130'], outdir: 'dist',
 });
+const LICENSED = ['mediabunny', '@mediabunny/aac-encoder', '@mediapipe/tasks-vision', '@fontsource-variable/archivo', '@fontsource-variable/inter', '@fontsource-variable/jetbrains-mono'];
+const licences = await Promise.all(LICENSED.map(async name => {
+  const { version } = JSON.parse(await readFile(here(`node_modules/${name}/package.json`)));
+  return `${name} ${version}\nSource: https://www.npmjs.com/package/${name}/v/${version}\n\n${await readFile(here(`node_modules/${name}/LICENSE`), 'utf8')}`;
+}));
 const copy = (from, to) => cp(here(from), here('dist/' + to));
 await Promise.all([
   writeFile(here('dist/lib/pose.task'), pose),
+  writeFile(here('dist/licences.txt'), licences.join('\n\n' + '='.repeat(72) + '\n\n')),
   copy('src/index.html', 'index.html'),
   copy('node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_module_internal.js', 'lib/vision_wasm_module_internal.js'),
   copy('node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_module_internal.wasm', 'lib/vision_wasm_module_internal.wasm'),

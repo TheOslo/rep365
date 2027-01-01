@@ -21,7 +21,7 @@ button,.btn{font:inherit;font-weight:700;color:inherit;border:0;border-radius:13
 .hero{background:var(--deep);color:#fff;border-radius:22px;padding:22px;display:grid;gap:14px}
 .hero strong{font-size:32px;line-height:1.05;letter-spacing:-.04em;font-weight:800;text-wrap:balance}.hero p{color:var(--mist)}.hero .btn{color:var(--ink)}
 .hero label{position:relative}input[type=file],.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;pointer-events:none}
-small{font-size:14px;color:var(--soft);display:block}.bad{color:#9a3412}#problem:empty{display:none}
+small a{color:inherit;display:inline-block;padding:12px 0}small{font-size:14px;color:var(--soft);display:block}.bad{color:#9a3412}#problem:empty{display:none}
 #sets{display:grid;gap:8px}#sets:empty{display:none}
 #sets li{background:#fff;border:1px solid var(--line);border-radius:15px;padding:9px 9px 9px 14px;display:flex;align-items:center;gap:4px;min-height:66px}
 #sets li>div{flex:1}#sets b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -57,6 +57,7 @@ progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress
 <section id="making" hidden><span id="percent" role="status">0%</span><progress id="bar" max="1" value="0" aria-label="Making the reel"></progress><p>Keep this page open. Switching apps can pause it.</p><button id="stop">Cancel</button></section>
 <section id="done" hidden><video id="video" controls playsinline></video><small id="speed"></small><button class="go" id="share">Save or share</button><a class="btn" id="save">Download</a></section>
 <section id="report" hidden><pre id="facts"></pre><button id="copy">Copy results</button></section>
+<small><a href="licences.txt">Open source licences</a></small>
 </main>
 <script type="module" src="main.js"></script>
 </body>
