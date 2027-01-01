@@ -45,6 +45,18 @@ class Prototype(unittest.TestCase):
         self.assertEqual(combine(visual, [1, 2, 5, 6], [], []), visual)
         self.assertEqual(combine(visual, [], [], []), visual)
 
+    def test_head_helps_when_arms_are_hidden(self):
+        trace = [150]*8 + ([60]*6+[150]*6)*5
+        frames = [[v, 255-v] for v in trace]
+        # Arms seen now and then, and no help in telling up from down.
+        arms = [(70 if i%2 else 140) if i%24 < 6 else None for i in range(len(trace))]
+        heads = [.3 if v == 150 else .5 for v in trace]
+        none = [None]*len(trace)
+        self.assertEqual(visual_cycles(frames, arms, none), [])
+        self.assertEqual(len(visual_cycles(frames, arms, none, heads)), 5)
+        self.assertEqual(combine([], [1,2,3,4], [2], [], .3), [1,2,3,4])
+        self.assertEqual(combine([], [1,2,3,4], [2], [], .9), [2])
+
     def test_visual_motion_and_corrected_counter(self):
         trace = [150]*8 + ([60]*6+[150]*6)*5
         frames = [[v, 255-v] for v in trace]

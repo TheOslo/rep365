@@ -83,7 +83,8 @@ function report() {
   ];
   clips.forEach((c, i) => lines.push(c.error ? `Set ${i + 1}: failed, ${c.error}` : c.count == null ? `Set ${i + 1}: not counted` :
     `Set ${i + 1}: ${c.w}×${c.h} ${c.codec}${c.hdr ? ' HDR' : ''}, ${c.duration.toFixed(1)} s. Found ${c.marks.length}, set to ${c.count}. ` +
-    `Counted in ${c.seconds.toFixed(1)} s + ${c.startup.toFixed(1)} s loading (${c.delegate}, ${c.poseMs.toFixed(0)} ms a pose, ${c.rate} fps${c.soft ? ', software decoding' : ''}).`));
+    `Counted in ${c.seconds.toFixed(1)} s + ${c.startup.toFixed(1)} s loading (${c.delegate}, ${c.poseMs.toFixed(0)} ms a pose, ${c.rate} fps${c.soft ? ', software decoding' : ''}). ` +
+    `Motion ${c.visual}, head ${c.head}, elbows ${c.elbows}, shoulders ${c.shoulders}. Arms seen ${Math.round(c.seen * 100)}%, head ${Math.round(c.headSeen * 100)}%.`));
   if (reel?.error) lines.push(`Reel: failed, ${reel.error}`);
   else if (reel) lines.push(`Reel: ${reel.shape}, ${reel.length.toFixed(1)} s long, made in ${reel.seconds.toFixed(1)} s (${reel.fps.toFixed(0)} frames a second), ${(reel.size / 1e6).toFixed(1)} MB${reel.aac ? ', sound ' + reel.aac : ''}${reel.soft ? ', software decoding' : ''}.`);
   return lines.join('\n');

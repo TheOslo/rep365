@@ -79,19 +79,25 @@ function correlation(a, b) {
   return ab / Math.sqrt(aa * bb);
 }
 
-export function visualCycles(frames, arms, torso) {
+export function visualCycles(frames, arms, torso, heads = []) {
   if (frames.length < FPS) return [];
   let signal = dominantMotion(frames);
   if (!signal) return [];
   // Pose tells us which end of this oscillation is the extended position.
-  const found = [];
-  for (const trace of [arms, torso]) {
+  const agreement = trace => {
     const at = trace.flatMap((v, i) => v === null ? [] : [i]);
     const s = at.map(i => signal[i]), y = at.map(i => trace[i]);
-    if (at.length >= 8 && std(y) > 5 && std(s) > 0) found.push(correlation(s, y));
+    return at.length >= 8 && std(y) > 5 && std(s) > 0 ? [[correlation(s, y), at.length]] : [];
+  };
+  const limbs = [arms, torso].flatMap(agreement);
+  let lean = limbs.length ? mean(limbs.map(([r]) => r)) : 0;
+  if (Math.abs(lean) < .32) {
+    // The arms are often hidden. Ask the head too, and trust each trace by how often it was seen.
+    const all = [...limbs, ...agreement(heads.map(y => y === null ? null : -480 * y))];
+    lean = all.length ? all.reduce((s, [r, n]) => s + r * n, 0) / all.reduce((s, [, n]) => s + n, 0) : 0;
   }
-  if (!found.length || Math.abs(mean(found)) < .32) return [];
-  const sign = Math.sign(mean(found));
+  if (Math.abs(lean) < .32) return [];
+  const sign = Math.sign(lean);
   signal = signal.map(v => v * sign);
   const lo = percentile(signal, 8), hi = percentile(signal, 92);
   if (hi <= lo) return [];
@@ -144,8 +150,9 @@ export function headCycles(heights) {
 
 const nearest = (t, times) => Math.min(...times.map(h => Math.abs(t - h)));
 
-/** Keep the visual timeline and fill gaps only with corroborated head motion. */
-export function combine(visual, head, arms, torso) {
+/** Keep the visual timeline and fill gaps only with corroborated head motion. `seen` is how often the arms were visible. */
+export function combine(visual, head, arms, torso, seen = 1) {
+  if (visual.length < 3 && seen < .5 && head.length >= 3) return head;
   if (visual.length < 3) return [arms, torso, visual].find(m => m.length) || head;
   const matched = head.length ? visual.filter(t => nearest(t, head) <= .3).length : 0;
   if (matched < Math.max(3, visual.length * .6)) return visual;
@@ -186,7 +193,8 @@ export function scanRate(frames) {
 
 /** Final answer from every trace. Times come back on the real clip timeline. */
 export function decide({ arms, torso, heads, frames }, rate = FPS) {
-  const main = cycles(arms), alt = cycles(torso), visual = visualCycles(frames, arms, torso), head = headCycles(heads);
-  const marks = combine(visual, head, main, alt).map(t => round3(t * FPS / rate));
-  return { marks, rate, elbows: main.length, shoulders: alt.length, visual: visual.length, gaps: arms.includes(null) };
+  const main = cycles(arms), alt = cycles(torso), visual = visualCycles(frames, arms, torso, heads), head = headCycles(heads);
+  const seen = arms.filter(a => a !== null).length / arms.length;
+  const marks = combine(visual, head, main, alt, seen).map(t => round3(t * FPS / rate));
+  return { marks, rate, elbows: main.length, shoulders: alt.length, visual: visual.length, head: head.length, seen, headSeen: heads.filter(h => h !== null).length / heads.length };
 }

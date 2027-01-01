@@ -26,6 +26,17 @@ test('counts repeated motion', () => {
   assert.equal(visualCycles(trace.map(v => [v, 255 - v]), trace, many(null, trace.length)).length, 5);
 });
 
+test('the head helps when the arms are hidden', () => {
+  const trace = [...many(150, 8), ...Array(5).fill([...many(60, 6), ...many(150, 6)]).flat()];
+  const frames = trace.map(v => [v, 255 - v]), none = many(null, trace.length);
+  // Arms seen now and then, and no help in telling up from down.
+  const arms = trace.map((_, i) => i % 24 < 6 ? (i % 2 ? 70 : 140) : null);
+  assert.deepEqual(visualCycles(frames, arms, none), []);
+  assert.equal(visualCycles(frames, arms, none, trace.map(v => v === 150 ? .3 : .5)).length, 5);
+  assert.deepEqual(combine([], [1, 2, 3, 4], [2], [], .3), [1, 2, 3, 4]);
+  assert.deepEqual(combine([], [1, 2, 3, 4], [2], [], .9), [2]);
+});
+
 test('ignores a head that leaves and comes back', () => {
   const top = many(.1, 6), bottom = many(.5, 6);
   assert.equal(headCycles([...top, ...bottom, ...top, ...bottom, ...bottom, ...bottom, ...bottom, ...top]).length, 2);

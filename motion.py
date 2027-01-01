@@ -63,22 +63,28 @@ def dominant_motion(frames):
     return signal
 
 
-def visual_cycles(frames, arms, torso):
+def visual_cycles(frames, arms, torso, heads=()):
     if len(frames) < FPS:
         return []
     signal = dominant_motion(frames)
     if signal is None:
         return []
     # Pose tells us which end of this oscillation is the extended position.
-    correlations = []
-    for trace in (arms, torso):
+    def agreement(trace):
         y = np.asarray(trace, dtype=float)
         valid = np.isfinite(y)
         if valid.sum() >= 8 and np.std(y[valid]) > 5 and np.std(signal[valid]) > 0:
-            correlations.append(np.corrcoef(signal[valid], y[valid])[0,1])
-    if not correlations or abs(np.mean(correlations)) < .32:
+            return [(np.corrcoef(signal[valid], y[valid])[0,1], valid.sum())]
         return []
-    signal *= np.sign(np.mean(correlations))
+    limbs = agreement(arms) + agreement(torso)
+    lean = np.mean([r for r, _ in limbs]) if limbs else 0
+    if abs(lean) < .32:
+        # The arms are often hidden. Ask the head too, and trust each trace by how often it was seen.
+        seen = limbs + (agreement([None if y is None else -480*y for y in heads]) if len(heads) else [])
+        lean = sum(r*n for r, n in seen)/sum(n for _, n in seen) if seen else 0
+    if abs(lean) < .32:
+        return []
+    signal *= np.sign(lean)
     lo, hi = np.percentile(signal, [8,92])
     if hi <= lo:
         return []
@@ -127,8 +133,12 @@ def head_cycles(heights):
     return marks
 
 
-def combine(visual, head, arms, torso):
-    """Keep the visual timeline and fill gaps only with corroborated head motion."""
+def combine(visual, head, arms, torso, seen=1):
+    """Keep the visual timeline and fill gaps only with corroborated head motion.
+
+    seen is how often the arms were visible."""
+    if len(visual) < 3 and seen < .5 and len(head) >= 3:
+        return head
     if len(visual) < 3:
         return arms or torso or visual or head
     matched = [min(abs(t-h) for h in head) <= .3 for t in visual] if head else []
@@ -235,9 +245,9 @@ def analyze_frames(path, model, rate):
         if proc.wait() or not arms:
             raise ValueError('Could not decode video')
     main, alt = cycles(arms), cycles(torso)
-    visual = visual_cycles(frames, arms, torso)
+    visual = visual_cycles(frames, arms, torso, heads)
     head = head_cycles(heads)
-    chosen = combine(visual, head, main, alt)
+    chosen = combine(visual, head, main, alt, sum(a is not None for a in arms)/len(arms))
     warnings = []
     if len(main) != len(alt):
         warnings.append(f'Elbows suggest {len(main)}, shoulder movement {len(alt)}.')
