@@ -1,0 +1,21 @@
+{
+  "name": "rep365-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && node serve.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "6.0.3",
+    "@fontsource-variable/inter": "6.0.3",
+    "@fontsource-variable/jetbrains-mono": "6.0.3",
+    "@mediabunny/aac-encoder": "1.66.8",
+    "@mediapipe/tasks-vision": "1.5.0",
+    "mediabunny": "1.66.8"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
