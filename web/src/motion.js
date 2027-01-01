@@ -194,7 +194,18 @@ export function scanRate(frames) {
 /** Final answer from every trace. Times come back on the real clip timeline. */
 export function decide({ arms, torso, heads, frames }, rate = FPS) {
   const main = cycles(arms), alt = cycles(torso), visual = visualCycles(frames, arms, torso, heads), head = headCycles(heads);
-  const seen = arms.filter(a => a !== null).length / arms.length;
-  const marks = combine(visual, head, main, alt, seen).map(t => round3(t * FPS / rate));
-  return { marks, rate, elbows: main.length, shoulders: alt.length, visual: visual.length, head: head.length, seen, headSeen: heads.filter(h => h !== null).length / heads.length };
+  const seen = arms.filter(a => a !== null).length / arms.length, chosen = combine(visual, head, main, alt, seen);
+  const notes = [
+    rate !== FPS && `Fast motion detected. Analyzed at ${rate} fps.`,
+    main.length !== alt.length && `Elbows suggest ${main.length}, shoulder movement ${alt.length}.`,
+    visual.length >= 3 && `Repeated motion suggests ${visual.length}.`,
+    visual.length >= 3 && chosen.length > visual.length && `Head movement recovered ${chosen.length - visual.length} additional reps. Check the markers.`,
+    chosen.length && head.some(t => t < chosen[0] - .35 || t > chosen.at(-1) + .35) && 'Head movement outside the set. Check the first and last reps.',
+    !chosen.length && 'No complete cycle detected. Enter your count.',
+    arms.includes(null) && 'Tracking gaps. Check for missed reps.',
+  ];
+  return {
+    marks: chosen.map(t => round3(t * FPS / rate)), warning: notes.filter(Boolean).join(' '),
+    stats: { rate, elbows: main.length, shoulders: alt.length, visual: visual.length, head: head.length, seen, headSeen: heads.filter(h => h !== null).length / heads.length },
+  };
 }

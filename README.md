@@ -15,7 +15,7 @@ The first launch installs the Python packages and Google's MediaPipe Pose Landma
 
 ## On a phone
 
-[web/](web/README.md) is a test version that runs entirely in the browser, with no server and no uploads. [web/HANDOFF.md](web/HANDOFF.md) explains how to put it online with Vercel.
+[web/](web/README.md) is the same app running entirely in the browser, phones included, with no server and no uploads. [web/HANDOFF.md](web/HANDOFF.md) explains how to put it online with Vercel.
 
 ## Make a reel
 

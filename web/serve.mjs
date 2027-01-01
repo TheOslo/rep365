@@ -18,4 +18,4 @@ createServer(async (req, res) => {
   if (!info || !info.isFile()) return res.writeHead(404, headers).end('Not found');
   res.writeHead(200, { ...headers, 'Content-Type': types[extname(file)] || 'application/octet-stream', 'Content-Length': info.size, 'Cache-Control': 'no-cache' });
   createReadStream(file).pipe(res);
-}).listen(port, '127.0.0.1', () => console.log(`Rep365 test page: http://localhost:${port}`));
+}).listen(port, '127.0.0.1', () => console.log(`Rep365: http://localhost:${port}`));
