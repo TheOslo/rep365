@@ -1,8 +1,8 @@
 # Hosting Rep365 on Vercel
 
-This folder is a test version of Rep365 that does everything in the browser. The phone reads the videos, counts the reps and writes a Full HD reel. Vercel only delivers the page, so there is no server, database, API key or environment variable to set up.
+This folder is Rep365 running entirely in the browser. The phone reads the videos, counts the reps and writes a Full HD reel. Vercel only delivers the page, so there is no server, database, API key or environment variable to set up.
 
-**Goal:** get a public link, open it on real phones, and find out whether they are fast and accurate enough to build the full version this way.
+**Goal:** get a public link that works on phones, then check it on a few real ones.
 
 ## 1. Put it online
 
@@ -38,7 +38,7 @@ Keep `./` as the code folder, because you are already inside `web`, and keep the
 
 ## 2. Check the site
 
-1. Open the short address in a private window. You should see "Can your phone do it all?" and no Vercel login. If a login appears, look under Settings > Deployment Protection.
+1. Open the short address in a private window. You should see "Turn push-ups into a reel" and no Vercel login. If a login appears, look under Settings > Deployment Protection.
 2. Check that the security header arrives:
 
        curl -sI https://YOUR-ADDRESS/ | grep -i content-security-policy
@@ -49,11 +49,12 @@ Keep `./` as the code folder, because you are already inside `web`, and keep the
 
 Use Chrome on Android and Safari on iPhone if you can. The first visit downloads about 20 MB, so use Wi-Fi.
 
-1. Tap **Choose videos** and pick one to three real push-up videos.
-2. Compare each count with the real number before correcting it with − or +.
-3. Tap **Make reel**. Keep the page open and the screen on.
+1. Tap **Add videos** and pick one to three real push-up videos. Clips from another day are asked about first.
+2. Compare each count with the real number before correcting it. Tap a set to watch its reps.
+3. Confirm the sets, pick a look, then tap **Make reel**. Keep the page open and the screen on.
 4. Play the reel, then save it to the phone.
-5. Tap **Copy results** and post them on the pull request, with the phone model and the real counts.
+5. Refresh the page. The sets and the reel should still be there.
+6. Tap the **i** at the top, open "Something wrong with a count or a reel?", tap **Copy the details** and post them on the pull request, with the phone model and the real counts.
 
 Worth noting too: whether the phone got hot, whether the page reloaded by itself, and how a long or 4K video went.
 
@@ -61,17 +62,17 @@ Worth noting too: whether the phone got hot, whether the page reloaded by itself
 
 ## What is known so far
 
-Tested on a Linux laptop only. **Not tested: any real phone, Safari, or a real Vercel deployment.**
-
 | Check | Result |
 | --- | --- |
-| Three real clips (20, 20 and 24 reps) | 20, 20 and 24 counted |
-| 30-second vertical reel in Chrome | Made in about 17 seconds, 35 MB |
-| Firefox | Counted a 6-second clip and made a reel |
-| Ported logic against the Python version | 4,447 comparisons, no differences |
-| Clean install and build | Works |
+| An Android phone with Chrome, earlier test page | Counted 20 of 20 twice and 3 of 24 once, in 26 to 39 seconds each. The miss has since been fixed, but not yet tried on that phone. |
+| Real clips of 20 and 24 reps, laptop Chrome | 20 and 24 counted |
+| 30-second vertical reel with all sound, laptop Chrome | Made in about 17 seconds, 36 MB |
+| Firefox on the laptop | Counted a 4-second clip and made a reel with sound |
+| All ten counters against the Python versions | At most 1.7% of pixels differ visibly |
+| Original audio against the Python version | Highlights the same, timelapse close |
+| Refresh, two open tabs, cancel, undo, drag, unreadable files | Work |
 
-Only part of the desktop app is here: one counter (Dark Glass), vertical or landscape, 30 to 60 seconds, and rep sounds. The other nine counters, colours, titles, drag to reorder, the date prompt, original audio and keeping a reel after a refresh come later, if phones pass this test.
+**Not tested: this full version on a real phone, Safari or iPhone, and HDR footage.** Older Safari versions can't read a clip's own sound in the page. The app then says so, and everything else should still work.
 
 ## If something goes wrong
 
@@ -83,13 +84,16 @@ Only part of the desktop app is here: one counter (Dark Glass), vertical or land
 | The page asks for a Vercel login | Use the short address, or look under Settings > Deployment Protection. |
 | "Video tools only work on a secure (https) address" | Open the `https://` address. |
 | "This browser can't read or write video" | Update the browser, or try current Chrome or Safari. |
+| "One reload needed" | The browser switched its graphics off after a crash. Reload. If it comes back, close the browser completely and open it again. The sets are kept. |
+| "Open in another tab" | Only one tab works at a time, so two can't overwrite each other. Press **Use it here**. |
+| "There isn't enough free space" | The phone is nearly full. The reel still works, but save it before closing the page. |
 | Counting finds 0 or stops | Add `?cpu` to the address to avoid the graphics chip, try again and post both results. |
-| "This browser can't write Full HD video" | That phone can't make the reel. Post the results, because that is what this test is for. |
+| "This browser can't write Full HD video" | That phone can't make the reel. Post the details from the **i** button. |
 
-To go back to an earlier version, open Deployments and promote an older one. To take the site down, delete the project in its settings. Neither touches anyone's videos, because the site never has them.
+To go back to an earlier version, open Deployments and promote an older one. To take the site down, delete the project in its settings. Neither touches anyone's videos, because the site never has them. Taking the address down does mean people can no longer open reels saved in their browser, so warn them to download theirs first.
 
 ## Privacy and licences
 
-- Videos are read and written on the phone. Nothing is uploaded. Vercel still sees normal web traffic, such as IP addresses.
+- Videos are read and written on the phone. Nothing is uploaded. Copies stay in that browser's storage until **New reel** is pressed or the browser's site data is cleared, so mind shared devices. Vercel still sees normal web traffic, such as IP addresses.
 - The site is public, and asks search engines not to list it.
-- The build puts the library and font licences in `licences.txt`, linked at the bottom of the page. Keep that link. The AAC encoder contains FFmpeg code.
+- The build puts the library and font licences in `licences.txt`, linked from the **i** button. Keep that link. The AAC encoder contains FFmpeg code.

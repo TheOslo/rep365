@@ -44,6 +44,7 @@ await Promise.all([
   copy('node_modules/@mediabunny/aac-encoder/dist/bundles/mediabunny-aac-encoder.worker.js', 'lib/aac.js'),
   copy('node_modules/@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2', 'lib/archivo.woff2'),
   copy('node_modules/@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2', 'lib/inter.woff2'),
+  copy('node_modules/@fontsource-variable/inter/files/inter-latin-ext-opsz-normal.woff2', 'lib/inter-ext.woff2'),
   copy('node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2', 'lib/mono.woff2'),
 ]);
 console.log('Built web/dist');

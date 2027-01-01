@@ -1,6 +1,6 @@
 # Rep365 in the browser
 
-A test of running all of Rep365 on a phone: it reads the videos, counts the reps and writes a Full HD reel inside the browser. There is no server and nothing is uploaded.
+All of Rep365 on a phone: it reads the videos, counts the reps and writes a Full HD reel inside the browser. There is no server and nothing is uploaded. The reel, its videos and the finished files are kept in the browser's own storage until you start a new reel.
 
 ## Run it
 
@@ -19,13 +19,19 @@ Follow [HANDOFF.md](HANDOFF.md). In short: create a project with `web` as its ro
 
 | File | Job |
 | --- | --- |
-| `src/main.js`, `src/index.html` | The page |
+| `src/main.js`, `src/index.html` | The page, based on the desktop app's `index.html` |
+| `src/reel.js` | The sets, their order and every choice, ported from `app.py` |
+| `src/store.js` | Keeps the reel in this browser (IndexedDB) |
+| `src/preview.js`, `src/picture.js` | The live preview, and fitting video into the frame |
+| `src/engine.js` | Runs the worker and restarts it after a graphics crash |
 | `src/worker.js` | Reading, counting and exporting, off the main thread |
 | `src/motion.js` | Rep detection, ported from `motion.py` |
-| `src/plan.js`, `src/sound.js` | Edit planning and rep sounds, ported from `reel.py` |
-| `src/counter.js` | The Dark Glass counter, ported from `counter.py` |
+| `src/plan.js`, `src/sound.js` | Edit planning, rep sounds and original audio, ported from `reel.py` |
+| `src/counter.js` | The ten counters, ported from `counter.py` |
 
-If the graphics chip fails at reading video or at the pose model, the page starts its worker again without it.
+A change to detection, planning or a counter belongs in both the Python file and its port here.
+
+If the graphics chip fails at reading video or at the pose model, the page starts its worker again without it. The pose model always needs WebGL. If the browser has switched that off after a crash, the page asks for a reload and carries on from there.
 
 Tests: `npm test`.
 
